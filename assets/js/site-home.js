@@ -37,6 +37,19 @@
       }
     }
     refreshEvents();
+    // '지나간 일정' 버튼: 다가오는 일정 ↔ 지나간 일정 목록 전환
+    (function () {
+      var btn = document.querySelector('#eventCal .ev-toggle');
+      var up = document.querySelector('#eventCal .ev-list:not(.ev-past-list)');
+      var past = document.querySelector('#eventCal .ev-past-list');
+      if (!btn || !up || !past) return;
+      btn.addEventListener('click', function () {
+        var showPast = past.hidden;
+        past.hidden = !showPast; up.hidden = showPast;
+        btn.setAttribute('aria-pressed', showPast ? 'true' : 'false');
+        btn.textContent = btn.getAttribute(showPast ? 'data-upcoming' : 'data-past');
+      });
+    })();
     // 창을 열어 둔 채 한국 시각 0시를 넘겨도 정각에 바로 바뀌도록 다음 0시에 다시 계산한다.
     // (절전·백그라운드로 타이머가 밀릴 수 있어 탭이 다시 보일 때도 한 번 더 계산한다.)
     (function scheduleMidnight() {
