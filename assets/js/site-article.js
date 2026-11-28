@@ -14,7 +14,7 @@
     var page = document.querySelector('.page');
     if (!page || document.getElementById('focusHub') || document.getElementById('issueDetail')) return;
     function tail(u) {
-      var seg = u.split('?')[0].split('#')[0].split('/').filter(Boolean).slice(-2).join('/');
+      var seg = u.split('?')[0].split('#')[0].split('/').filter(Boolean).slice(-2).join('/').replace(/\.html$/, '');
       try { return decodeURIComponent(seg); } catch (e) { return seg; }
     }
     var here = tail(location.pathname), cur = null;
@@ -306,8 +306,9 @@
         if (wasSame) return;
         var e = map[btn.dataset.id];
         var srcs = (e.sources || []).map(function (path) {
+          path = path.replace(/\.html$/, '');
           for (var i = 0; i < ARTICLE_INDEX.length; i++) {
-            if (ARTICLE_INDEX[i].url.slice(-(path.length + 1)) === '/' + path && ARTICLE_INDEX[i] !== cur) return ARTICLE_INDEX[i];
+            if (ARTICLE_INDEX[i].url.replace(/\.html$/, '').slice(-(path.length + 1)) === '/' + path && ARTICLE_INDEX[i] !== cur) return ARTICLE_INDEX[i];
           }
           return null;
         }).filter(Boolean);

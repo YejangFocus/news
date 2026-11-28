@@ -105,8 +105,9 @@
 
   function prepareIssues(issues, ARTICLE_INDEX) {
     function find(path) {
+      path = path.replace(/\.html$/, '');
       for (var i = 0; i < ARTICLE_INDEX.length; i++) {
-        if (ARTICLE_INDEX[i].url.slice(-(path.length + 1)) === '/' + path) return ARTICLE_INDEX[i];
+        if (ARTICLE_INDEX[i].url.replace(/\.html$/, '').slice(-(path.length + 1)) === '/' + path) return ARTICLE_INDEX[i];
       }
       return null;
     }
@@ -141,7 +142,7 @@
   }
   function lsSet(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* 무시 */ } }
   function pathTail(u) {
-    var seg = (u || '').split('?')[0].split('#')[0].split('/').filter(Boolean).slice(-2).join('/');
+    var seg = (u || '').split('?')[0].split('#')[0].split('/').filter(Boolean).slice(-2).join('/').replace(/\.html$/, '');
     try { return decodeURIComponent(seg); } catch (e) { return seg; }
   }
   function initBadges(articles) {
