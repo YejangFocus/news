@@ -119,3 +119,5 @@ header.masthead .book-logo,header.masthead .gapck-logo{display:block;height:100%
 .ev-row.is-past{opacity:.6}
 .ev-row.is-past .ev-badge{background:var(--hair);color:var(--ink-soft)}
 .ev-empty{padding:14px 0;color:var(--ink-soft);font-size:14px}
+.ev-toggle{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.ev-list[hidden]{display:none}
