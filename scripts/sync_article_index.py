@@ -671,7 +671,7 @@ def write_home_jsonld():
          "email": "contact@yejangfocus.com", "description": "대한예수교장로회(예장합동) 총회와 교계 소식을 사실에 기반해 전하는 교회 전문 매체"},
         {"@type": "WebSite", "@id": f"{SITE_URL}/#site", "url": f"{SITE_URL}/", "name": "예장포커스", "inLanguage": "ko-KR",
          "publisher": {"@id": f"{SITE_URL}/#org"},
-         "potentialAction": {"@type": "SearchAction", "target": f"{SITE_URL}/%EA%B2%80%EC%83%89.html?q={{search_term_string}}",
+         "potentialAction": {"@type": "SearchAction", "target": f"{SITE_URL}/%EA%B2%80%EC%83%89?q={{search_term_string}}",
                              "query-input": "required name=search_term_string"}}]}
     tag = '<script type="application/ld+json" id="yf-site">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + '</script>'
     text = path.read_text(encoding="utf-8")
@@ -686,7 +686,7 @@ def write_sitemap_and_feed(index: list[dict], extra_pages: list[str] | None = No
     from xml.sax.saxutils import escape
 
     def loc(rel: str) -> str:
-        return f"{SITE_URL}/{quote(rel, safe='/')}"
+        return f"{SITE_URL}/{quote(strip_html_ext(rel), safe='/')}"
 
     latest = index[0]["date"] if index else None
     urls = []

@@ -14,7 +14,7 @@
     { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "기사 검색", "url": "/%EA%B2%80%EC%83%89.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "주간 브리핑", "url": "/%EC%A3%BC%EA%B0%84%EB%B8%8C%EB%A6%AC%ED%95%91.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "기사 검색", "url": "/%EA%B2%80%EC%83%89", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "주간 브리핑", "url": "/%EC%A3%BC%EA%B0%84%EB%B8%8C%EB%A6%AC%ED%95%91", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
