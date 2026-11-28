@@ -494,20 +494,24 @@ def normalize_share_meta(full_path: Path, rel_path: Path, title: str | None, des
         except Exception as e:
             print(f"[경고] {rel_path} 미리보기 카드 생성 실패: {e}", file=sys.stderr)
 
-    page_url = f"{SITE_URL}/{quote(rel_path.as_posix(), safe='/')}"
+    page_url = f"{SITE_URL}/{quote(public_rel(rel_path), safe='/')}"
     text = original
     text = _set_meta(text, "property", "og:image", og_url)
     text = _set_meta(text, "name", "twitter:image", og_url)
     text = _set_meta(text, "name", "twitter:card", "summary_large_image", overwrite=False)
     text = _set_meta(text, "property", "og:type", "article", overwrite=False)
     text = _set_meta(text, "property", "og:site_name", "예장포커스", overwrite=False)
-    text = _set_meta(text, "property", "og:url", page_url, overwrite=False)
+    text = _set_meta(text, "property", "og:url", page_url)
     if title:
         text = _set_meta(text, "property", "og:title", title, overwrite=False)
     if desc:
         text = _set_meta(text, "property", "og:description", desc, overwrite=False)
-    if not re.search(r'<link[^>]+rel=["\']canonical["\']', text, re.I):
-        text = _insert_in_head(text, f'<link rel="canonical" href="{html.escape(page_url, quote=True)}">')
+    canon_tag = f'<link rel="canonical" href="{html.escape(page_url, quote=True)}">'
+    m_canon = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*>', text, re.I)
+    if m_canon:
+        text = text[:m_canon.start()] + canon_tag + text[m_canon.end():]
+    else:
+        text = _insert_in_head(text, canon_tag)
 
     pub_epoch = extract_published_time(text) or git_created_epoch(rel_path)
     if pub_epoch:
@@ -623,9 +627,20 @@ def parse_iso_epoch(raw) -> int | None:
     return int(dt.timestamp()) if dt.tzinfo else None
 
 
+def public_rel(rel_path: Path) -> str:
+    """기사의 공개 주소 경로. 파일은 <분류>/<이름>.html 이지만 주소에서는 .html 을 뺀다
+    (GitHub Pages 가 /<분류>/<이름> 을 <이름>.html 로 보여 준다)."""
+    rel = rel_path.as_posix()
+    return rel[:-5] if rel.endswith(".html") else rel
+
+
+def strip_html_ext(url: str) -> str:
+    return url[:-5] if url.endswith(".html") else url
+
+
 def build_url(rel_path: Path) -> str:
-    # 저장소 내 실제 파일명(한글 포함)을 그대로 사용 (기존 articles.json 규칙과 동일)
-    return f"{SITE_BASE}/{rel_path.as_posix()}"
+    # 파일명(한글 포함)을 그대로 쓰되 확장자 .html 은 주소에 드러내지 않는다.
+    return f"{SITE_BASE}/{public_rel(rel_path)}"
 
 
 def load_existing_index() -> list[dict]:
@@ -754,7 +769,7 @@ def update_publish_date(index: list[dict]):
 def main():
     article_files = find_article_files()
     existing = load_existing_index()
-    existing_by_url = {item["url"]: item for item in existing}
+    existing_by_url = {strip_html_ext(item["url"]): item for item in existing}
 
     new_index = []
     warnings = []

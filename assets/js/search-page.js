@@ -220,7 +220,7 @@
     return '<div class="yf-box2"><h2>용어·규정</h2>' + found.map(function (g) {
       return '<div class="yf-gl"><b>' + esc(g.term) + '</b><small>' + esc(g.type) + '</small><p>' + esc(g.summary) + '</p>' +
         (g.sources && g.sources.length ? '<div class="src">' + g.sources.map(function (s) {
-          var a = articles.filter(function (x) { return decodeURIComponent(x.url).slice(-(s.length + 1)) === '/' + s; })[0];
+          var a = articles.filter(function (x) { return decodeURIComponent(x.url).replace(/\.html$/, '').slice(-(s.replace(/\.html$/, '').length + 1)) === '/' + s.replace(/\.html$/, ''); })[0];
           return a ? '<a href="' + esc(a.url) + '">' + esc(a.title) + '</a>' : '';
         }).join('') + '</div>' : '') + '</div>';
     }).join('') + '</div>';

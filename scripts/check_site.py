@@ -89,7 +89,8 @@ def resolve(page_path: Path, ref: str):
 def exists(target: Path) -> bool:
     if target.is_dir():
         return (target / "index.html").exists()
-    return target.exists()
+    # GitHub Pages 는 /분류/이름 을 분류/이름.html 로 보여 준다(주소에서 .html 생략)
+    return target.exists() or (not target.suffix and target.with_name(target.name + ".html").exists())
 
 
 def check_pages():
