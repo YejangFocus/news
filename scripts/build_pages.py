@@ -322,6 +322,7 @@ def popular_articles(index, limit=4):
 EVENTS_FILE = REPO_ROOT / "data" / "events.json"   # 손으로 관리하는 행사·일정 목록
 KST = timezone(timedelta(hours=9))
 EVENT_LIMIT = 6   # 홈에는 다가오는 일정만 6개까지(날짜순). 하루가 지나면 빠지고 다음 일정이 올라온다
+PAST_LIMIT = 10   # '지나간 일정' 칸에 보여 줄 최대 개수(최근 순)
 EVENT_SPARE = EVENT_LIMIT   # 예비로 더 담아 두는 일정 수(숨김). 자동 재생성이 늦어져도 방문자 브라우저(site-home.js)가 날짜를 다시 계산해 지난 일정을 빼고 채운다
 
 
@@ -371,9 +372,13 @@ def render_events(today=None):
     rows = "".join(row(e, False, i >= EVENT_LIMIT) for i, e in enumerate(upcoming))
     if not rows:
         rows = '<li class="ev-empty">예정된 일정이 없습니다.</li>'
+    # 지나간 일정: 최근에 끝난 순으로 PAST_LIMIT개. '지나간 일정' 버튼을 누르면 목록이 이 칸으로 바뀐다(site-home.js)
+    past = sorted((e for e in events if e["_end"] < today), key=lambda e: (e["_end"], e["_start"]), reverse=True)[:PAST_LIMIT]
+    past_rows = "".join(row(e, True) for e in past) or '<li class="ev-empty">지나간 일정이 없습니다.</li>'
     return ('<div class="panel events" id="eventCal"><div class="mod-head"><h3>행사·일정</h3>'
-            '<a class="more" href="/메인화면/기사제보">일정 알리기〉</a></div>'
-            f'<ul class="ev-list" data-limit="{EVENT_LIMIT}">{rows}</ul></div>')
+            '<button type="button" class="more ev-toggle" aria-pressed="false" data-past="지나간 일정〉" data-upcoming="〈 다가오는 일정">지나간 일정〉</button></div>'
+            f'<ul class="ev-list" data-limit="{EVENT_LIMIT}">{rows}</ul>'
+            f'<ul class="ev-list ev-past-list" hidden>{past_rows}</ul></div>')
 
 
 def render_home_blocks(index):
