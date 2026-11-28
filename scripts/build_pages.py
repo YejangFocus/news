@@ -64,7 +64,7 @@ def page_shell(title, desc, rel_url, body, *, cat=None, noindex=False, prev_next
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + esc(desc), head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(title), head)
     head = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + esc(desc), head)
-    head = head.replace("https://yejangfocus.com/메인화면/이용약관.html", url)
+    head = head.replace("https://yejangfocus.com/메인화면/이용약관", url)
     extra = ""
     if noindex:
         extra += '<meta name="robots" content="noindex,follow">\n'
@@ -189,7 +189,7 @@ def build_search_page():
   <main id="main">
   <span class="tag">검색</span>
   <h1>기사 검색</h1>
-  <form class="yf-sform" action="/검색.html" method="get" role="search">
+  <form class="yf-sform" action="/검색" method="get" role="search">
     <label for="yfq" class="yf-sr">검색어</label>
     <input id="yfq" name="q" type="search" placeholder="제목·내용 검색 (초성 검색 가능: ㅊㅇ)" autocomplete="off">
     <button type="submit">검색</button>
@@ -225,7 +225,7 @@ def build_search_page():
     .yf-new.hot{background:#111;}
   </style>
 """)
-    doc = page_shell("기사 검색", "예장포커스 기사를 제목과 본문에서 검색합니다.", "검색.html", body, noindex=True,
+    doc = page_shell("기사 검색", "예장포커스 기사를 제목과 본문에서 검색합니다.", "검색", body, noindex=True,
                      extra_script='<script src="/assets/js/search-page.js" defer></script>\n')
     (REPO_ROOT / "검색.html").write_text(doc, encoding="utf-8")
 
@@ -465,7 +465,7 @@ def build_tip_page():
   <main id="main">
   <span class="tag">독자 참여</span>
   <h1>기사 제보 · 정정 요청</h1>
-  <p class="subhead">제보와 잘못된 내용 신고를 받습니다. 정정·반론·추후보도 청구는 <a href="/메인화면/정정반론추후보도_안내.html" style="text-decoration:underline;">절차 안내</a>를 함께 확인해 주세요.</p>
+  <p class="subhead">제보와 잘못된 내용 신고를 받습니다. 정정·반론·추후보도 청구는 <a href="/메인화면/정정반론추후보도_안내" style="text-decoration:underline;">절차 안내</a>를 함께 확인해 주세요.</p>
   <form id="tipForm" class="yf-tip" novalidate>
     <label for="tip-type">종류</label>
     <select id="tip-type" name="type">
@@ -507,7 +507,7 @@ def build_tip_page():
   </style>
 """
     doc = page_shell("기사 제보 · 정정 요청", "예장포커스에 기사 제보와 정정·반론·추후보도 청구를 접수합니다.",
-                     "메인화면/기사제보.html", body, extra_script='<script src="/assets/js/tip-form.js" defer></script>\n')
+                     "메인화면/기사제보", body, extra_script='<script src="/assets/js/tip-form.js" defer></script>\n')
     (REPO_ROOT / "메인화면" / "기사제보.html").write_text(doc, encoding="utf-8")
 
 

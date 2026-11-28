@@ -47,14 +47,14 @@
   // 이슈 한 건을 카드(요약 + 타임라인)로 그린다. opts.tabs: 홈에서 이슈 전환 탭, opts.page: 이슈 페이지(공유 버튼)
   function hubHtml(list, current, opts) {
     var it = list[current], is = it.def, arts = it.arts, st = issueStats(it), first = arts[0].date;
-    var link = root + '이슈.html#' + encodeURIComponent(is.id);
+    var link = root + '이슈#' + encodeURIComponent(is.id);
 
     var tabs = (opts.tabs && list.length > 1) ? '<div class="fh-tabs" role="tablist">' + list.map(function (x, i) {
       return '<button type="button" class="fh-tab" role="tab" data-i="' + i + '" aria-selected="' + (i === current) + '">' + esc(x.def.kicker.split(' · ').pop()) + '</button>';
     }).join('') + '</div>' : '';
     var right = opts.page
       ? '<div class="fh-tabs"><button type="button" class="fh-share" data-share="1">링크 복사</button></div>'
-      : '<div class="fh-tabs" style="margin-left:' + (tabs ? '0' : 'auto') + '"><a class="fh-more" href="' + esc(link) + '">이슈 전체보기 〉</a> <a class="fh-more" style="margin-left:10px" href="' + root + '주간브리핑.html">주간 브리핑 〉</a></div>';
+      : '<div class="fh-tabs" style="margin-left:' + (tabs ? '0' : 'auto') + '"><a class="fh-more" href="' + esc(link) + '">이슈 전체보기 〉</a> <a class="fh-more" style="margin-left:10px" href="' + root + '주간브리핑">주간 브리핑 〉</a></div>';
 
     var points = (is.points || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     // 사건의 흐름은 최신 기사가 맨 위에 오도록 뒤집어 그린다(D+n·'시작' 표기는 원래 순서 기준).

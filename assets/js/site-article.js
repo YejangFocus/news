@@ -14,7 +14,7 @@
     var page = document.querySelector('.page');
     if (!page || document.getElementById('focusHub') || document.getElementById('issueDetail')) return;
     function tail(u) {
-      var seg = u.split('?')[0].split('#')[0].split('/').filter(Boolean).slice(-2).join('/');
+      var seg = u.split('?')[0].split('#')[0].split('/').filter(Boolean).slice(-2).join('/').replace(/\.html$/, '');
       try { return decodeURIComponent(seg); } catch (e) { return seg; }
     }
     var here = tail(location.pathname), cur = null;
@@ -219,7 +219,7 @@
         }
         if (!it) { renderRelated(); return; }
         var arts = it.arts, prev = arts[idx - 1], next = arts[idx + 1];
-        var link = root + '이슈.html#' + encodeURIComponent(it.def.id);
+        var link = root + '이슈#' + encodeURIComponent(it.def.id);
         slot.innerHTML = '<div class="yf-box"><div class="k">이 기사가 속한 이슈</div>' +
           '<a class="t" href="' + esc(link) + '">' + esc(it.def.title) + '</a>' +
           '<div class="yf-steps">' + arts.map(function (a, j) {
@@ -306,8 +306,9 @@
         if (wasSame) return;
         var e = map[btn.dataset.id];
         var srcs = (e.sources || []).map(function (path) {
+          path = path.replace(/\.html$/, '');
           for (var i = 0; i < ARTICLE_INDEX.length; i++) {
-            if (ARTICLE_INDEX[i].url.slice(-(path.length + 1)) === '/' + path && ARTICLE_INDEX[i] !== cur) return ARTICLE_INDEX[i];
+            if (ARTICLE_INDEX[i].url.replace(/\.html$/, '').slice(-(path.length + 1)) === '/' + path && ARTICLE_INDEX[i] !== cur) return ARTICLE_INDEX[i];
           }
           return null;
         }).filter(Boolean);

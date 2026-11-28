@@ -1,4 +1,4 @@
-// 검색 결과 페이지(검색.html)
+// 검색 결과 페이지(검색)
 //   ?q=검색어  &tag=분류  &period=7|30|90|365(일)  &sort=new(최신순, 기본은 관련도)  &page=N
 // data/articles.json + data/search-index.json 으로 제목·분류·요약·본문에서 찾는다(공백으로 나눈 단어 모두 포함).
 // 초성 검색(ㅊㅇ → 처음… 등), 오타 보정(결과가 없을 때 비슷한 기사), 분류·기간 필터, 정렬,
@@ -220,7 +220,7 @@
     return '<div class="yf-box2"><h2>용어·규정</h2>' + found.map(function (g) {
       return '<div class="yf-gl"><b>' + esc(g.term) + '</b><small>' + esc(g.type) + '</small><p>' + esc(g.summary) + '</p>' +
         (g.sources && g.sources.length ? '<div class="src">' + g.sources.map(function (s) {
-          var a = articles.filter(function (x) { return decodeURIComponent(x.url).slice(-(s.length + 1)) === '/' + s; })[0];
+          var a = articles.filter(function (x) { return decodeURIComponent(x.url).replace(/\.html$/, '').slice(-(s.replace(/\.html$/, '').length + 1)) === '/' + s.replace(/\.html$/, ''); })[0];
           return a ? '<a href="' + esc(a.url) + '">' + esc(a.title) + '</a>' : '';
         }).join('') + '</div>' : '') + '</div>';
     }).join('') + '</div>';

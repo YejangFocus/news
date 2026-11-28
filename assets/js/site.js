@@ -105,8 +105,9 @@
 
   function prepareIssues(issues, ARTICLE_INDEX) {
     function find(path) {
+      path = path.replace(/\.html$/, '');
       for (var i = 0; i < ARTICLE_INDEX.length; i++) {
-        if (ARTICLE_INDEX[i].url.slice(-(path.length + 1)) === '/' + path) return ARTICLE_INDEX[i];
+        if (ARTICLE_INDEX[i].url.replace(/\.html$/, '').slice(-(path.length + 1)) === '/' + path) return ARTICLE_INDEX[i];
       }
       return null;
     }
@@ -141,7 +142,7 @@
   }
   function lsSet(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* 무시 */ } }
   function pathTail(u) {
-    var seg = (u || '').split('?')[0].split('#')[0].split('/').filter(Boolean).slice(-2).join('/');
+    var seg = (u || '').split('?')[0].split('#')[0].split('/').filter(Boolean).slice(-2).join('/').replace(/\.html$/, '');
     try { return decodeURIComponent(seg); } catch (e) { return seg; }
   }
   function initBadges(articles) {
@@ -189,7 +190,7 @@
     var fl = document.querySelector('.flinks');
     if (!fl || fl.querySelector('[data-yf="briefing"]')) return;
     var a = document.createElement('a');
-    a.href = root + '주간브리핑.html'; a.textContent = '주간 브리핑'; a.dataset.yf = 'briefing';
+    a.href = root + '주간브리핑'; a.textContent = '주간 브리핑'; a.dataset.yf = 'briefing';
     fl.insertBefore(a, fl.firstChild);
   }
   addFooterLinks();
@@ -208,8 +209,8 @@
   var NAV_IS_BRIEFING = !!document.querySelector('[data-page="briefing"]');
 
   function navHref(cat) {
-    if (cat === '이슈') return root + '이슈.html';
-    if (cat === '브리핑') return root + '주간브리핑.html';
+    if (cat === '이슈') return root + '이슈';
+    if (cat === '브리핑') return root + '주간브리핑';
     // 카테고리마다 실제 목록 페이지(<카테고리>/, 전체/)가 있다. 검색엔진과 공유 링크에도 그대로 통한다.
     return root + encodeURIComponent(cat) + '/';
   }
@@ -705,7 +706,7 @@
           resultsBox.appendChild(li2);
         });
         var all = document.createElement('li');
-        all.innerHTML = '<a href="' + root + '검색.html?q=' + encodeURIComponent(query) + '" style="font-weight:700;color:var(--navy);">' +
+        all.innerHTML = '<a href="' + root + '검색?q=' + encodeURIComponent(query) + '" style="font-weight:700;color:var(--navy);">' +
           '전체 검색 결과 보기' + (results.length > MAX_SHOWN ? ' (' + results.length + '건)' : '') + ' ›</a>';
         resultsBox.appendChild(all);
       }
@@ -717,10 +718,10 @@
       render(search(q), q);
     }
 
-    // 엔터/검색 버튼 → 전체 검색 결과 페이지(검색.html)
+    // 엔터/검색 버튼 → 전체 검색 결과 페이지(검색)
     function goSearchPage() {
       var q = input.value.trim();
-      if (q) window.location.href = root + '검색.html?q=' + encodeURIComponent(q);
+      if (q) window.location.href = root + '검색?q=' + encodeURIComponent(q);
     }
     var sform = input.form;
     if (sform) sform.addEventListener('submit', function (e) { e.preventDefault(); goSearchPage(); });
