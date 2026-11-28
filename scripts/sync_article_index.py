@@ -774,6 +774,7 @@ def main():
     new_index = []
     warnings = []
     search_index = {}
+    html_by_url = {}   # 행사·일정 자동 연결용(yf-event 표시를 읽는다)
 
     for rel_path in article_files:
         full_path = REPO_ROOT / rel_path
@@ -819,6 +820,7 @@ def main():
         published = extract_published_time(html_text) or 0
 
         search_index[url] = extract_body_text(html_text)
+        html_by_url[url] = html_text[:6000]   # <head> 만 있으면 된다
 
         # 기사 <head>에 <meta name="yf-badge" content="속보"> 를 넣으면 목록에 그 배지가 붙는다(속보·단독 등).
         badge = (_meta_content(html_text, "yf-badge", "name") or "").strip()[:6]
@@ -854,6 +856,11 @@ def main():
     with open(SEARCH_INDEX_PATH, "w", encoding="utf-8") as f:
         json.dump(ordered, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
+
+    # 새 기사와 행사·일정을 자동으로 이어 준다(url 이 비어 있는 일정만; build_pages 보다 먼저 해야 홈에 반영된다)
+    import link_events
+    for ev, ev_url in link_events.link(new_index, html_by_url):
+        print(f"[행사 연결] {ev['date']} {ev['title'][:30]} → {ev_url}")
 
     import build_pages
     cats = ["교단", "목회", "신학", "사설", "특집", "노회", "인물", "교계", "칼럼"]
