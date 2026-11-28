@@ -80,7 +80,7 @@ jobs:
           # 파일이 없는 경로(예: GoatCounter 토큰이 없으면 안 생기는 data/popular.json)가 섞여 있으면
           # git add 전체가 'pathspec did not match' 로 실패하므로, 실제로 있는 경로만 골라 추가한다.
           PATHS=""
-          for p in index.html 검색.html data/popular.json data/articles.json data/search-index.json sitemap.xml news-sitemap.xml feed.xml assets/images assets/og assets/css/home.bundle.css; do
+          for p in index.html 검색.html data/popular.json data/articles.json data/events.json data/search-index.json sitemap.xml news-sitemap.xml feed.xml assets/images assets/og assets/css/home.bundle.css; do
             [ -e "$p" ] && PATHS="$PATHS $p"
           done
           git add -A -- $PATHS '*.html'
