@@ -7,7 +7,7 @@
       prepareIssues = YF.prepareIssues;
 
   // 주간 브리핑: articles.json을 월~일 주 단위로 묶어 "이번 주 이슈 · 주요 기사 · 읽어볼 글 · 하루씩 보기"를
-  // 자동 편집한다. #briefing 이 있는 페이지(주간브리핑.html)에서만 동작한다.
+  // 자동 편집한다. #briefing 이 있는 페이지(주간브리핑)에서만 동작한다.
   //  - 주소 끝에 #2026-10-26 처럼 날짜를 붙이면 그 날짜가 속한 주를 연다.
   //  - 데이터가 있는 주만 오가며, 카카오톡 등에 붙여넣을 요약 글을 복사하는 버튼이 있다.
   function renderBriefing(ARTICLE_INDEX) {
@@ -88,7 +88,7 @@
       if (weekIssues.length) {
         html += '<div class="is-sec"><h2>이번 주 이슈</h2><span>타임라인으로 이어 읽기</span></div><div class="is-grid">' +
           weekIssues.map(function (w) {
-            var is = w.it.def, link = root + '이슈.html#' + encodeURIComponent(is.id);
+            var is = w.it.def, link = root + '이슈#' + encodeURIComponent(is.id);
             return '<a class="is-card" href="' + esc(link) + '"><div class="k">' + esc(is.kicker) + '</div><h3>' + esc(is.title) + '</h3>' +
               '<div class="m"><span>이번 주 ' + w.n + '건</span><span>누적 ' + w.it.arts.length + '건</span></div></a>';
           }).join('') + '</div>';

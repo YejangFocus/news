@@ -7,7 +7,7 @@
   var root = typeof window.SITE_ROOT === 'string' ? window.SITE_ROOT : '/';
   var cfg = {}, installEvt = null;
   var YOUTUBE = 'https://www.youtube.com/@%EC%98%88%EC%9E%A5%ED%8F%AC%EC%BB%A4%EC%8A%A4';
-  var TIP = '/%EB%A9%94%EC%9D%B8%ED%99%94%EB%A9%B4/%EA%B8%B0%EC%82%AC%EC%A0%9C%EB%B3%B4.html';
+  var TIP = '/%EB%A9%94%EC%9D%B8%ED%99%94%EB%A9%B4/%EA%B8%B0%EC%82%AC%EC%A0%9C%EB%B3%B4';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function addHead(tag, attrs) {

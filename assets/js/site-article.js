@@ -219,7 +219,7 @@
         }
         if (!it) { renderRelated(); return; }
         var arts = it.arts, prev = arts[idx - 1], next = arts[idx + 1];
-        var link = root + '이슈.html#' + encodeURIComponent(it.def.id);
+        var link = root + '이슈#' + encodeURIComponent(it.def.id);
         slot.innerHTML = '<div class="yf-box"><div class="k">이 기사가 속한 이슈</div>' +
           '<a class="t" href="' + esc(link) + '">' + esc(it.def.title) + '</a>' +
           '<div class="yf-steps">' + arts.map(function (a, j) {
