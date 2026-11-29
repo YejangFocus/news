@@ -108,10 +108,11 @@
       '.yf-rel a:hover{text-decoration:underline}' +
       '.yf-react{margin:14px 0 22px;padding:14px 0;border-top:1px solid var(--rule-soft,#ddd);border-bottom:1px solid var(--rule-soft,#ddd);text-align:center;font-family:"Noto Sans KR",sans-serif}' +
       '.yf-react>b{display:block;margin-bottom:10px;font-size:14px;color:var(--ink-soft,#333)}' +
+      '.yf-react .sum{margin:-4px 0 10px;font-size:13px;color:var(--muted,#667)}.yf-react .sum strong{color:#cc2b24;font-size:15px}' +
       '.yf-react .row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}' +
       '.yf-react button{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:8px 10px;cursor:pointer;color:var(--ink,#111);background:var(--paper,#fff);border:1px solid var(--rule-soft,#ccd);border-radius:14px;font:600 12px "Noto Sans KR",sans-serif;transition:background .15s,border-color .15s,transform .12s}' +
       '.yf-react button .e{font-size:24px;line-height:1.3}' +
-      '.yf-react button .n{min-height:1.2em;color:var(--muted,#667)}' +
+      '.yf-react button .n{min-height:1.2em;font-size:13px;color:var(--muted,#667)}' +
       '.yf-react button:hover{border-color:#cc2b24}' +
       '.yf-react button:active{transform:scale(.92)}' +
       '.yf-react button[aria-pressed="true"]{background:#fdecea;border-color:#cc2b24;color:#cc2b24}' +
@@ -275,11 +276,22 @@
         localStorage.setItem(mineKey, JSON.stringify(all));
       } catch (e) { /* 저장 불가 환경이면 이번 방문에서만 유지 */ }
     }
+    var ready = false;   // 설정 확인이 끝나기 전에는 숫자를 보이지 않는다(깜빡임 방지)
+    function shown() {   // 서버 집계가 있으면 그것을, 없으면 내 선택만 1로 센다
+      if (counts) return counts;
+      var c = {};
+      REACTIONS.forEach(function (r) { c[r.k] = mine === r.k ? 1 : 0; });
+      return c;
+    }
     function render() {
-      box.innerHTML = '<b>이 기사, 어떠셨나요?</b><div class="row">' + REACTIONS.map(function (r) {
-        var n = counts ? counts[r.k] || 0 : 0;
-        return '<button type="button" data-k="' + r.k + '" aria-pressed="' + (mine === r.k) + '" aria-label="' + r.t + (counts ? ' ' + n + '명' : '') + '">' +
-          '<span class="e" aria-hidden="true">' + r.e + '</span><span>' + r.t + '</span><span class="n">' + (counts && n ? n : '') + '</span></button>';
+      var c = shown(), total = 0;
+      REACTIONS.forEach(function (r) { total += c[r.k] || 0; });
+      box.innerHTML = '<b>이 기사, 어떠셨나요?</b>' +
+        (ready ? '<div class="sum" aria-live="polite">' + (total ? '반응 <strong>' + total + '</strong>개' : '첫 반응을 남겨 보세요') + '</div>' : '') +
+        '<div class="row">' + REACTIONS.map(function (r) {
+        var n = c[r.k] || 0;
+        return '<button type="button" data-k="' + r.k + '" aria-pressed="' + (mine === r.k) + '" aria-label="' + r.t + (ready ? ' ' + n + '명' : '') + '">' +
+          '<span class="e" aria-hidden="true">' + r.e + '</span><span>' + r.t + '</span><span class="n">' + (ready ? n : '') + '</span></button>';
       }).join('') + '</div><div class="note" role="status" aria-live="polite"></div>';
     }
     function send(body, undo) {
@@ -316,8 +328,9 @@
         if (!endpoint) return;
         return fetch(endpoint + (endpoint.indexOf('?') < 0 ? '?' : '&') + 'id=' + encodeURIComponent(id))
           .then(function (r) { return r.json(); })
-          .then(function (d) { if (d && d.counts) { counts = d.counts; render(); } });
-      }).catch(function () { /* 서버 없으면 숫자 없이 동작 */ });
+          .then(function (d) { if (d && d.counts) counts = d.counts; });
+      }).catch(function () { /* 서버 없으면 내 선택만 센다 */ })
+      .then(function () { ready = true; render(); });
   }
 
   // 인물·규정 팝업 카드: data/glossary.json에 적힌 용어가 기사 본문에 나오면 "처음 나온 한 곳"만
