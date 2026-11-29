@@ -22,5 +22,9 @@
     "repoId": "",
     "category": "",
     "categoryId": ""
+  },
+  "reactions": {
+    "_설명": "기사 하단 반응(좋아요·하트 등) 집계 서버 주소. workers/README.md 순서대로 Cloudflare Worker 를 만든 뒤 주소를 넣으면 숫자가 모입니다. 비우면 숫자 없이 내 브라우저에만 기록됩니다.",
+    "endpoint": ""
   }
 }

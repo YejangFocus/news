@@ -106,6 +106,16 @@
       '.yf-rel li:last-child{border-bottom:none}' +
       '.yf-rel .g{font-weight:700;font-size:12px;margin-right:6px;color:#cc2b24}' +
       '.yf-rel a:hover{text-decoration:underline}' +
+      '.yf-react{padding:18px 0 4px;text-align:center;font-family:"Noto Sans KR",sans-serif}' +
+      '.yf-react>b{display:block;margin-bottom:10px;font-size:14px;color:var(--ink-soft,#333)}' +
+      '.yf-react .row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}' +
+      '.yf-react button{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:8px 10px;cursor:pointer;color:var(--ink,#111);background:var(--paper,#fff);border:1px solid var(--rule-soft,#ccd);border-radius:14px;font:600 12px "Noto Sans KR",sans-serif;transition:background .15s,border-color .15s,transform .12s}' +
+      '.yf-react button .e{font-size:24px;line-height:1.3}' +
+      '.yf-react button .n{min-height:1.2em;color:var(--muted,#667)}' +
+      '.yf-react button:hover{border-color:#cc2b24}' +
+      '.yf-react button:active{transform:scale(.92)}' +
+      '.yf-react button[aria-pressed="true"]{background:#fdecea;border-color:#cc2b24;color:#cc2b24}' +
+      '.yf-react button[aria-pressed="true"] .n{color:#cc2b24}' +
       '@media (max-width:520px){.yf-nav{grid-template-columns:1fr}.yf-nav .pv{grid-column:1;text-align:left}}' +
       '@media print{.yf-progress,.yf-end{display:none}}';
     document.head.appendChild(css);
@@ -163,7 +173,7 @@
     var shareUrl = (canon && canon.href) || location.href.split('#')[0];
     var end = document.createElement('div');
     end.className = 'yf-end';
-    end.innerHTML = '<div class="yf-share"><b>이 기사 공유하기</b>' +
+    end.innerHTML = '<div class="yf-react" id="yfReact"></div><div class="yf-share"><b>이 기사 공유하기</b>' +
       '<button type="button" data-a="mark">☆ 저장</button><button type="button" data-a="share">공유</button><button type="button" data-a="copy">링크 복사</button>' +
       '<button type="button" data-a="fb">페이스북</button><button type="button" data-a="x">X</button><button type="button" data-a="band">밴드</button></div><div class="yf-slot"></div>';
     (page.querySelector('main') || page).appendChild(end);
@@ -196,6 +206,7 @@
       else copy();
     });
 
+    initReactions(end.querySelector('#yfReact'), cur);
     initGlossary(page, cur, ARTICLE_INDEX, css);
 
     // 2) 같은 이슈 / 이어서 읽기
@@ -232,6 +243,66 @@
           '<a class="yf-more" href="' + esc(link) + '">이슈 타임라인 전체 보기 〉</a></div>';
       })
       .catch(renderRelated);
+  }
+
+  // 기사 반응(좋아요·하트 등): 한 사람이 한 기사에 한 가지를 고르고, 다시 누르면 취소한다.
+  // 내 선택은 이 브라우저(localStorage)에 기억하고, 숫자 집계는 site-config.json 의 reactions.endpoint
+  // (workers/reactions.js)가 있을 때만 켜진다. 서버가 없거나 실패해도 버튼은 정상 동작한다.
+  var REACTIONS = [
+    { k: 'like', e: '👍', t: '좋아요' }, { k: 'heart', e: '❤️', t: '하트' }, { k: 'thanks', e: '🙏', t: '감사해요' },
+    { k: 'wow', e: '😮', t: '놀라워요' }, { k: 'sad', e: '😢', t: '슬퍼요' }
+  ];
+  function initReactions(box, cur) {
+    if (!box) return;
+    var id = cur.url.split('?')[0].split('#')[0].replace(/^https?:\/\/[^/]+/, '').replace(/\.html$/, '');
+    try { id = decodeURIComponent(id); } catch (e) { /* 그대로 */ }
+    var mineKey = 'yf-react', endpoint = '', counts = null, mine = null;
+    try { mine = (JSON.parse(localStorage.getItem(mineKey)) || {})[id] || null; } catch (e) { mine = null; }
+    function saveMine() {
+      try {
+        var all = JSON.parse(localStorage.getItem(mineKey)) || {};
+        if (mine) all[id] = mine; else delete all[id];
+        localStorage.setItem(mineKey, JSON.stringify(all));
+      } catch (e) { /* 저장 불가 환경이면 이번 방문에서만 유지 */ }
+    }
+    function render() {
+      box.innerHTML = '<b>이 기사, 어떠셨나요?</b><div class="row">' + REACTIONS.map(function (r) {
+        var n = counts ? counts[r.k] || 0 : 0;
+        return '<button type="button" data-k="' + r.k + '" aria-pressed="' + (mine === r.k) + '" aria-label="' + r.t + (counts ? ' ' + n + '명' : '') + '">' +
+          '<span class="e" aria-hidden="true">' + r.e + '</span><span>' + r.t + '</span><span class="n">' + (counts && n ? n : '') + '</span></button>';
+      }).join('') + '</div>';
+    }
+    function send(body) {
+      if (!endpoint) return;
+      body.id = id;
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.counts) { counts = d.counts; render(); } })
+        .catch(function () { /* 집계 실패는 조용히 넘긴다 */ });
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-k]') : null;
+      if (!b) return;
+      var k = b.dataset.k, prev = mine, body = {};
+      mine = prev === k ? null : k;
+      if (prev) body.remove = prev;
+      if (mine) body.add = mine;
+      if (counts) {   // 화면은 먼저 바꾸고 서버 응답으로 맞춘다
+        if (prev) counts[prev] = Math.max(0, (counts[prev] || 0) - 1);
+        if (mine) counts[mine] = (counts[mine] || 0) + 1;
+      }
+      saveMine(); render(); send(body);
+      if (window.yfTrack && mine) window.yfTrack('reaction', { label: mine });
+    });
+    render();
+    fetch(root + 'data/site-config.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      .then(function (c) {
+        endpoint = (c.reactions && c.reactions.endpoint || '').trim();
+        if (!endpoint) return;
+        return fetch(endpoint + (endpoint.indexOf('?') < 0 ? '?' : '&') + 'id=' + encodeURIComponent(id))
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (d && d.counts) { counts = d.counts; render(); } });
+      }).catch(function () { /* 서버 없으면 숫자 없이 동작 */ });
   }
 
   // 인물·규정 팝업 카드: data/glossary.json에 적힌 용어가 기사 본문에 나오면 "처음 나온 한 곳"만
