@@ -106,7 +106,7 @@
       '.yf-rel li:last-child{border-bottom:none}' +
       '.yf-rel .g{font-weight:700;font-size:12px;margin-right:6px;color:#cc2b24}' +
       '.yf-rel a:hover{text-decoration:underline}' +
-      '.yf-react{padding:18px 0 4px;text-align:center;font-family:"Noto Sans KR",sans-serif}' +
+      '.yf-react{margin:14px 0 22px;padding:14px 0;border-top:1px solid var(--rule-soft,#ddd);border-bottom:1px solid var(--rule-soft,#ddd);text-align:center;font-family:"Noto Sans KR",sans-serif}' +
       '.yf-react>b{display:block;margin-bottom:10px;font-size:14px;color:var(--ink-soft,#333)}' +
       '.yf-react .row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}' +
       '.yf-react button{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:8px 10px;cursor:pointer;color:var(--ink,#111);background:var(--paper,#fff);border:1px solid var(--rule-soft,#ccd);border-radius:14px;font:600 12px "Noto Sans KR",sans-serif;transition:background .15s,border-color .15s,transform .12s}' +
@@ -117,7 +117,7 @@
       '.yf-react button[aria-pressed="true"]{background:#fdecea;border-color:#cc2b24;color:#cc2b24}' +
       '.yf-react button[aria-pressed="true"] .n{color:#cc2b24}' +
       '@media (max-width:520px){.yf-nav{grid-template-columns:1fr}.yf-nav .pv{grid-column:1;text-align:left}}' +
-      '@media print{.yf-progress,.yf-end{display:none}}';
+      '@media print{.yf-progress,.yf-end,.yf-react{display:none}}';
     document.head.appendChild(css);
 
     // 1) 읽기 진행률 바
@@ -173,7 +173,7 @@
     var shareUrl = (canon && canon.href) || location.href.split('#')[0];
     var end = document.createElement('div');
     end.className = 'yf-end';
-    end.innerHTML = '<div class="yf-react" id="yfReact"></div><div class="yf-share"><b>이 기사 공유하기</b>' +
+    end.innerHTML = '<div class="yf-share"><b>이 기사 공유하기</b>' +
       '<button type="button" data-a="mark">☆ 저장</button><button type="button" data-a="share">공유</button><button type="button" data-a="copy">링크 복사</button>' +
       '<button type="button" data-a="fb">페이스북</button><button type="button" data-a="x">X</button><button type="button" data-a="band">밴드</button></div><div class="yf-slot"></div>';
     (page.querySelector('main') || page).appendChild(end);
@@ -206,7 +206,16 @@
       else copy();
     });
 
-    initReactions(end.querySelector('#yfReact'), cur);
+    // 반응 바는 기사 맨 위(바이라인 아래)에 둔다
+    (function () {
+      var rbox = document.createElement('div');
+      rbox.className = 'yf-react yf-react-top';
+      rbox.id = 'yfReact';
+      var anchor = page.querySelector('.byline') || page.querySelector('.subhead') || page.querySelector('h1');
+      if (anchor) anchor.parentNode.insertBefore(rbox, anchor.nextSibling);
+      else (page.querySelector('main') || page).insertBefore(rbox, (page.querySelector('main') || page).firstChild);
+      initReactions(rbox, cur);
+    })();
     initGlossary(page, cur, ARTICLE_INDEX, css);
 
     // 2) 같은 이슈 / 이어서 읽기
