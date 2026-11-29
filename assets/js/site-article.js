@@ -116,6 +116,7 @@
       '.yf-react button:active{transform:scale(.92)}' +
       '.yf-react button[aria-pressed="true"]{background:#fdecea;border-color:#cc2b24;color:#cc2b24}' +
       '.yf-react button[aria-pressed="true"] .n{color:#cc2b24}' +
+      '.yf-react .note{min-height:1.2em;margin-top:6px;font-size:12px;color:#cc2b24}' +
       '@media (max-width:520px){.yf-nav{grid-template-columns:1fr}.yf-nav .pv{grid-column:1;text-align:left}}' +
       '@media print{.yf-progress,.yf-end,.yf-react{display:none}}';
     document.head.appendChild(css);
@@ -279,14 +280,19 @@
         var n = counts ? counts[r.k] || 0 : 0;
         return '<button type="button" data-k="' + r.k + '" aria-pressed="' + (mine === r.k) + '" aria-label="' + r.t + (counts ? ' ' + n + '명' : '') + '">' +
           '<span class="e" aria-hidden="true">' + r.e + '</span><span>' + r.t + '</span><span class="n">' + (counts && n ? n : '') + '</span></button>';
-      }).join('') + '</div>';
+      }).join('') + '</div><div class="note" role="status" aria-live="polite"></div>';
     }
-    function send(body) {
+    function send(body, undo) {
       if (!endpoint) return;
       body.id = id;
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d && d.counts) { counts = d.counts; render(); } })
+        .then(function (r) { return r.json().then(function (d) { return { limited: r.status === 429, d: d }; }); })
+        .then(function (x) {
+          if (x.limited) undo(), saveMine();   // 너무 자주 눌러 서버가 거절 — 내 선택을 되돌린다
+          if (x.d && x.d.counts) counts = x.d.counts;
+          render();
+          if (x.limited) box.querySelector('.note').textContent = '너무 자주 눌렀어요. 잠시 후 다시 시도해 주세요.';
+        })
         .catch(function () { /* 집계 실패는 조용히 넘긴다 */ });
     }
     box.addEventListener('click', function (e) {
@@ -300,7 +306,7 @@
         if (prev) counts[prev] = Math.max(0, (counts[prev] || 0) - 1);
         if (mine) counts[mine] = (counts[mine] || 0) + 1;
       }
-      saveMine(); render(); send(body);
+      saveMine(); render(); send(body, function () { mine = prev; });
       if (window.yfTrack && mine) window.yfTrack('reaction', { label: mine });
     });
     render();
