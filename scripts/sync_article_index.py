@@ -411,6 +411,18 @@ def _insert_in_head(text: str, tag: str) -> str:
 JSONLD_RE = re.compile(r'<script type="application/ld\+json" id="yf-newsarticle">.*?</script>\n?', re.S)
 
 
+BYLINE_RE = re.compile(r'<div class="byline">[^<]*<b>([^<]+)</b>')
+
+
+def _byline_author(text):
+    """본문 바이라인이 'OOO 기자'면 Person 저자로, 아니면(취재팀 등) 매체 Organization으로."""
+    m = BYLINE_RE.search(text)
+    name = m.group(1).strip() if m else ""
+    if name.endswith(" 기자") and name[:-3].strip():
+        return {"@type": "Person", "name": name[:-3].strip()}
+    return {"@type": "Organization", "name": "예장포커스"}
+
+
 def _set_newsarticle_jsonld(text, rel_path, page_url, title, desc, image_url):
     """기사 <head>에 NewsArticle 구조화 데이터(JSON-LD)를 넣는다. 이미 있으면 갱신."""
     epoch = extract_published_time(text) or git_created_epoch(rel_path)
@@ -424,7 +436,7 @@ def _set_newsarticle_jsonld(text, rel_path, page_url, title, desc, image_url):
         "image": [image_url],
         "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
         "inLanguage": "ko-KR",
-        "author": {"@type": "Organization", "name": "예장포커스"},
+        "author": _byline_author(text),
         "publisher": {
             "@type": "Organization",
             "name": "예장포커스",
