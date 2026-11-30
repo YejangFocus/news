@@ -35,6 +35,7 @@ python3 scripts/check_site.py          # 깨진 링크·이미지·JSON·alt·�
 python3 scripts/sync_article_index.py  # 목록·색인 다시 만들기 (git 이력 전체가 필요: git fetch --unshallow)
 python3 -m http.server 8000            # http://localhost:8000
 ```
+모든 기사 맨 위에 반응 버튼(좋아요·하트·감사해요·놀라워요·슬퍼요)이 자동으로 붙습니다. 집계 서버 설정은 `workers/README.md`. 버튼이 빠지는 기사는 `check_site.py` 가 오류로 알려 줍니다.
 기사 속보·단독 배지: 기사 `<head>` 에 `<meta name="yf-badge" content="속보">`.
 
 ## JS 구조

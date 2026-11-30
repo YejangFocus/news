@@ -1,7 +1,8 @@
 """사이트 점검 스크립트 (GitHub Actions 에서도 돈다: .github/workflows/check.yml)
 
 오류(error)가 하나라도 있으면 종료 코드 1, 경고(warn)는 출력만 한다.
-  오류: 깨진 내부 링크·이미지, 없는 sitemap/아이콘 파일, 잘못된 JSON, 중복 id, alt 속성 없는 이미지, 주소의 '//' 중복
+  오류: 깨진 내부 링크·이미지, 없는 sitemap/아이콘 파일, 잘못된 JSON, 중복 id, alt 속성 없는 이미지, 주소의 '//' 중복,
+        기사 페이지에 공통 스크립트(site.js)나 본문 틀(class="page")이 없어 반응(좋아요·하트…) 버튼이 빠지는 경우
   경고: alt 가 빈 본문 이미지, 설명(description)·canonical 이 없는 색인 대상 페이지
 사용법:  python3 scripts/check_site.py            (전체)
          python3 scripts/check_site.py --quiet    (경고 숨김)
@@ -129,6 +130,32 @@ def check_pages():
     return n
 
 
+def check_reactions():
+    """모든 기사에 반응 버튼(좋아요·하트 등)이 붙는지 점검한다.
+    버튼은 assets/js/site.js 가 불러오는 site-article.js 가 class="page" 가 있는 기사 페이지에 붙인다.
+    기사가 data/articles.json 에 있거나 분류 폴더 안의 기사 HTML 이면 둘 다 있어야 한다."""
+    arts = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
+    cats = {unquote(urlparse(a["url"]).path).strip("/").split("/")[0] for a in arts}
+    files = set()
+    for a in arts:
+        rel = unquote(urlparse(a["url"]).path).strip("/")
+        for cand in (ROOT / rel, ROOT / (rel + ".html")):
+            if cand.is_file():
+                files.add(cand)
+                break
+    for cat in cats:
+        for f in (ROOT / cat).glob("*.html"):
+            if f.name != "index.html":
+                files.add(f)
+    for f in sorted(files):
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        rel = f.relative_to(ROOT)
+        if "assets/js/site.js" not in text:
+            errors.append(f"{rel}: 공통 스크립트(site.js)가 없어 반응 버튼이 붙지 않음")
+        elif not re.search(r'class="[^"]*\bpage\b[^"]*"', text):
+            errors.append(f"{rel}: 본문 틀(class=\"page\")이 없어 반응 버튼이 붙지 않음")
+
+
 def check_data():
     for f in sorted((ROOT / "data").glob("*.json")) + [ROOT / "manifest.webmanifest"]:
         try:
@@ -174,6 +201,7 @@ def main():
     quiet = "--quiet" in sys.argv
     n = check_pages()
     check_data()
+    check_reactions()
     check_sitemap()
     if not quiet:
         for w in warns:
