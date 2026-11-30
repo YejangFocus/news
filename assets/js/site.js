@@ -56,7 +56,7 @@
   }
   if (document.querySelector('figure img')) loadModule('lightbox');
 
-  fetch(root + 'data/articles.json')
+  fetch(root + 'data/articles.json', { cache: 'no-cache' })   // 새 기사가 목록에 바로 반영되도록 매번 갱신 여부를 확인
     .then(function (res) { return res.json(); })
     .then(function (articles) {
       articles = sortByLatestDate(articles);

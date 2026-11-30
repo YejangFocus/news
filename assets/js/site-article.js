@@ -19,7 +19,10 @@
     }
     var here = tail(location.pathname), cur = null;
     for (var i = 0; i < ARTICLE_INDEX.length; i++) if (tail(ARTICLE_INDEX[i].url) === here) { cur = ARTICLE_INDEX[i]; break; }
-    if (!cur) return;
+    if (!cur) {   // 기사 목록에 아직 없는 새 기사여도 반응 버튼 등 기본 기능은 붙인다
+      var h1 = page.querySelector('h1');
+      cur = { url: location.origin + location.pathname, title: (h1 && h1.textContent.trim()) || document.title, tag: '' };
+    }
 
     // 읽은 기사 기록(목록에서 흐리게 표시)
     var rd = lsGet('yf-read');
