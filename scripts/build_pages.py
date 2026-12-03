@@ -457,6 +457,17 @@ def inject_home(index):
         text, count=1, flags=re.S)
     if text != original:
         path.write_text(text, encoding="utf-8")
+    # 모든 하위 페이지의 머리글에도 같은 '최종편집'을 넣는다 (머리 규격 통일).
+    stamp = re.search(r'<time class="mh-date" id="mhDate"[^>]*>.*?</time>', text, re.S)
+    if stamp:
+        pat = re.compile(r'<time class="mh-date" id="mhDate"[^>]*>.*?</time>', re.S)
+        for page in REPO_ROOT.rglob("*.html"):
+            if page == path or ".git" in page.parts:
+                continue
+            body = page.read_text(encoding="utf-8")
+            new_body = pat.sub(lambda m: stamp.group(0), body, count=1) if pat.search(body) else body
+            if new_body != body:
+                page.write_text(new_body, encoding="utf-8")
 
 
 def build_tip_page():

@@ -468,6 +468,32 @@
   .lb-count{color:#aaa;font-size:12px;padding:0 0 14px;padding-bottom:calc(14px + env(safe-area-inset-bottom, 0px))}
   .lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-count{display:none}
 </style>
+<style id="yf-masthead">
+  /* 상단 머리 규격 (메인화면과 동일): 좌측 최종편집·예포TV 버튼 / 중앙 CI / 우측 예장합동 */
+  html body .yf-top header.masthead{ padding: 14px 0 10px; text-align: center; }
+  html body .yf-top header.masthead .masthead-row{ display: grid; grid-template-columns: 1fr minmax(0,340px) 1fr; align-items: center; gap: 16px; padding-top: 6px; }
+  html body .yf-top header.masthead .masthead-row .ci-link{ grid-column: 2; grid-row: 1; display: block; justify-self: stretch; width: auto; }
+  html body .yf-top header.masthead .masthead-row .ci-logo{ display: block; margin: 0 auto; width: 100%; max-width: 340px; height: auto; border-radius: 6px; background: none; padding: 0; }
+  html body .yf-top header.masthead .mh-left{ grid-column: 1; grid-row: 1; justify-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  html body .yf-top header.masthead .mh-date{ white-space: nowrap; font-size: 13px; font-weight: 600; color: #67635a; letter-spacing: -.01em; }
+  html body .yf-top header.masthead .mh-tv{ display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #fff; background: #d92d20; padding: 6px 14px; border-radius: 999px; transition: transform .15s, filter .15s; }
+  html body .yf-top header.masthead .mh-tv span{ font-size: 10px; }
+  html body .yf-top header.masthead .mh-tv:hover{ transform: translateY(-1px); filter: brightness(1.08); }
+  html body .yf-top header.masthead .masthead-row .right-group{ grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 0; }
+  html body .yf-top header.masthead .masthead-row .gapck-link{ display: block; flex: 0 0 auto; width: auto; height: 52px; line-height: 0; border-radius: 10px; overflow: hidden; transition: opacity .15s, transform .15s; }
+  html body .yf-top header.masthead .masthead-row .gapck-link:hover{ opacity: .92; transform: translateY(-2px); }
+  html body .yf-top header.masthead .masthead-row .gapck-logo{ display: block; height: 100%; width: auto; max-width: none; border-radius: 0; box-shadow: none; }
+  @media (max-width: 720px){
+    html body .yf-top header.masthead .masthead-row{ grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding-top: 4px; }
+    html body .yf-top header.masthead .mh-left{ grid-column: 1 / -1; grid-row: 2; gap: 0; }
+    html body .yf-top header.masthead .mh-left .mh-tv{ display: none; }
+    html body .yf-top header.masthead .mh-date{ font-size: 12px; padding-bottom: 2px; }
+    html body .yf-top header.masthead .masthead-row .ci-link{ grid-column: 1; grid-row: 1; justify-self: start; width: auto; }
+    html body .yf-top header.masthead .masthead-row .ci-logo{ width: min(200px, 52vw); margin: 0; }
+    html body .yf-top header.masthead .masthead-row .right-group{ grid-column: 2; }
+    html body .yf-top header.masthead .masthead-row .gapck-link{ height: 40px; border-radius: 8px; }
+  }
+</style>
 <link rel="stylesheet" href="../assets/css/urban-pages.css">
 <div class="page">
 
@@ -485,9 +511,10 @@
 
 <header class="masthead">
   <div class="wrap masthead-row">
-    <a class="tv-link" href="https://www.youtube.com/@%EC%98%88%EC%9E%A5%ED%8F%AC%EC%BB%A4%EC%8A%A4" target="_blank" rel="noopener" aria-label="예포TV 유튜브 채널로 이동">
-      <img class="tv-logo" src="../assets/images/18b19830e6e40f7d.webp" alt="예포TV YEJANG FOCUS 유튜브 채널">
-    </a>
+    <div class="mh-left">
+      <time class="mh-date" id="mhDate" datetime="2026-12-03T22:44:46+09:00">최종편집: 2026년 12월 3일(목) 22:44</time>
+      <a class="mh-tv" href="https://www.youtube.com/@%EC%98%88%EC%9E%A5%ED%8F%AC%EC%BB%A4%EC%8A%A4" target="_blank" rel="noopener" aria-label="예포TV 유튜브 채널로 이동"><span aria-hidden="true">▶</span> 예포TV</a>
+    </div>
     <a class="ci-link" href="https://yejangfocus.com/" aria-label="예장포커스 뉴스로 이동">
       <img class="ci-logo" src="../assets/images/38701da0735806f0.webp" alt="예장포커스 YEJANG FOCUS 교회를 바라보는 새로운 시선">
     </a>
