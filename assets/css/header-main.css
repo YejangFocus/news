@@ -1,0 +1,37 @@
+/* 모든 하위 페이지 상단 머리글·카테고리 바를 메인(index.html) 규격과 동일하게 맞춘다.
+   메인 규격: 머리글 폭 1180px · CI 270px · 예장합동 배너 높이 40px(모바일 34px) · 메뉴줄 높이 48px.
+   각 페이지의 CSS 뒤에 마지막으로 불러온다. */
+header.masthead { padding: 14px 0 4px !important; text-align: left !important; }
+header.masthead .wrap { max-width: 1180px !important; padding: 0 20px !important; }
+header.masthead .masthead-row { display: grid !important; align-items: center !important; grid-template-columns: 1fr minmax(0, 340px) 1fr !important; gap: 8px !important; padding-top: 6px !important; }
+header.masthead .mh-left { grid-column: 1 !important; grid-row: 1 !important; justify-self: start !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
+header.masthead .mh-date { font-size: 13px !important; font-weight: 600 !important; color: var(--ch-soft, #566274) !important; }
+header.masthead .ci-link { grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important; display: block !important; width: auto !important; }
+header.masthead .ci-logo { display: block !important; width: 100% !important; max-width: 270px !important; height: auto !important; margin: 0 auto !important; padding: 0 !important; background: none !important; border-radius: 0 !important; }
+header.masthead .right-group { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 6px !important; width: auto !important; }
+header.masthead .gapck-link { display: block !important; flex: 0 0 auto !important; width: auto !important; height: 40px !important; line-height: 0 !important; overflow: hidden !important; border-radius: 8px !important; box-shadow: none !important; border: 1px solid var(--hair, #d5dbe4) !important; background: #fff !important; }
+header.masthead .gapck-link:hover { transform: none !important; opacity: .85 !important; }
+header.masthead .gapck-logo { display: block !important; height: 100% !important; width: auto !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; }
+
+nav.catnav { box-sizing: border-box !important; }
+nav.catnav .wrap { max-width: 1180px !important; padding: 0 20px !important; display: flex !important; justify-content: center !important; gap: 0 !important; overflow-x: auto !important; scrollbar-width: none !important; }
+nav.catnav .wrap::-webkit-scrollbar { display: none !important; }
+nav.catnav .brandmark { flex: none !important; display: flex !important; align-items: center !important; align-self: center !important; padding: 8px 15px !important; margin-right: 6px !important; }
+nav.catnav .brandmark img { height: 28px !important; width: auto !important; display: block !important; }
+nav.catnav .catlist { display: flex !important; flex: 1 !important; align-items: stretch !important; overflow-x: auto !important; scrollbar-width: none !important; }
+nav.catnav .catlist::-webkit-scrollbar { display: none !important; }
+nav.catnav .catlist > a, nav.catnav .catlist > button { display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 48px !important; margin: 0 !important; padding: 0 15px !important; font: 700 14.5px/1 'Noto Sans KR', sans-serif !important; border-bottom-width: 2px !important; border-bottom-style: solid !important; }
+
+@media (max-width: 720px) {
+  header.masthead .wrap { padding: 0 14px !important; }
+  header.masthead .masthead-row { grid-template-columns: minmax(0, 1fr) auto !important; gap: 10px !important; padding-top: 4px !important; }
+  header.masthead .mh-left { grid-column: 1 / -1 !important; grid-row: 2 !important; gap: 0 !important; }
+  header.masthead .mh-left .mh-tv { display: none !important; }
+  header.masthead .mh-date { font-size: 12px !important; padding-bottom: 2px !important; }
+  header.masthead .ci-link { grid-column: 1 !important; grid-row: 1 !important; justify-self: start !important; width: auto !important; }
+  header.masthead .ci-logo { width: min(172px, 46vw) !important; margin: 0 !important; }
+  header.masthead .right-group { grid-column: 2 !important; grid-row: 1 !important; width: auto !important; }
+  header.masthead .gapck-link { height: 34px !important; }
+  nav.catnav .wrap { padding: 0 8px !important; }
+  nav.catnav .brandmark { display: none !important; }
+}
