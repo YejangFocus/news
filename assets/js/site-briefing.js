@@ -20,7 +20,7 @@
     function toMs(d) { var p = d.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
     function weekStart(d) { var ms = toMs(d); return ms - ((new Date(ms).getUTCDay() + 6) % 7) * DAYMS; }
     function md(ms) { var d = new Date(ms); return (d.getUTCMonth() + 1) + '.' + d.getUTCDate(); }
-    var DOW = ['월', '화', '수', '목', '금', '토', '일'];
+    var DOW = ['월', '화', '수', '목', '금', '토', '주일'];
 
     var weeks = {};
     ARTICLE_INDEX.forEach(function (a) {
