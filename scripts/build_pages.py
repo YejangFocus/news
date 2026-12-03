@@ -449,7 +449,7 @@ def inject_home(index):
     # 기사·행사·일정이 바뀌거나 매일 새벽 자동 갱신이 돌 때마다 바뀐다.
     # (예전에는 '가장 최근 기사의 업로드 시각'이라 새 기사가 없으면 며칠씩 그대로였다.)
     dt = datetime.now(timezone(timedelta(hours=9))).replace(microsecond=0)
-    wk = "월화수목금토일"[dt.weekday()]
+    wk = ("월","화","수","목","금","토","주일")[dt.weekday()]  # 일요일은 '주일'
     label = f"최종편집: {dt.year}년 {dt.month}월 {dt.day}일({wk}) {dt:%H:%M}"
     text = re.sub(
         r'<time class="mh-date" id="mhDate"[^>]*>.*?</time>',
