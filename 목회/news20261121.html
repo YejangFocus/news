@@ -533,10 +533,10 @@
 <script>
 (function(){
   var el=document.getElementById('mhDate'); if(!el) return;
-  var d=new Date(), w=['일','월','화','수','목','금','토'][d.getDay()];
+  var d=new Date(), w=['주일','월','화','수','목','금','토'][d.getDay()];
   var p=function(n){return (n<10?'0':'')+n;};
   el.setAttribute('datetime', d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()));
-  el.textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+w+'요일';
+  el.textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+(d.getDay()===0?w:w+'요일');
 })();
 </script>
   </div>
