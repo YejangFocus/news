@@ -273,8 +273,8 @@
     var mhDate = document.getElementById('mhDate');
     if (mhDate && !mhDate.textContent.trim()) {   // 빌드가 '최종편집'을 넣어 두었으면 그대로 둔다
       var now = new Date();
-      var wk = ['일', '월', '화', '수', '목', '금', '토'][now.getDay()];
-      mhDate.textContent = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + wk + '요일';
+      var wk = ['주일', '월', '화', '수', '목', '금', '토'][now.getDay()];
+      mhDate.textContent = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + (now.getDay() === 0 ? wk : wk + '요일');
       mhDate.setAttribute('datetime', now.toISOString().slice(0, 10));
     }
 
