@@ -350,14 +350,14 @@ def render_events(today=None):
 
     def row(e, is_past, hidden=False):
         s, en = e["_start"], e["_end"]
-        wk = "월화수목금토일"[s.weekday()]
+        wk = ("월","화","수","목","금","토","주일")[s.weekday()]  # 일요일은 '주일'
         if is_past:
             badge = "지남"
         elif s <= today <= en:
             badge = "진행 중" if s != en else "오늘"
         else:
             badge = f"D-{(s - today).days}"
-        wk2 = "월화수목금토일"[en.weekday()]
+        wk2 = ("월","화","수","목","금","토","주일")[en.weekday()]
         when = f"{s.month}월 {s.day}일 ({wk})" + (f" ~ {en.month}월 {en.day}일 ({wk2})" if en != s else "")
         title = esc(e["title"])
         if e.get("url"):
