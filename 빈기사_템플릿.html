@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700;900&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/header-main.css">
+<link rel="stylesheet" href="/assets/css/home.bundle.css">
 </head>
 <body>
 <style>
@@ -295,224 +295,43 @@
     .stat-strip div:last-child{ grid-column: span 2; }
   }
 
-  /* ---------- 상단 헤더 (index.html과 동일: 로그인바 · 검색줄 · 마스트헤드) ---------- */
-  .yf-top{
-    --navy: #16294f; --navy-ink: #0f1d3a; --red: #b91c2b; --pine: #3f6b4a;
-    --paper: #ffffff; --paper-alt: #f5f4ef; --ink: #1c1a16; --ink-soft: #67635a;
-    --ink-faint: #96917f; --hair: #e4e1d6; --hair-strong: #cfccbd;
-    line-height: normal;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) .yf-top{
-      --navy: #86a2dc; --navy-ink: #eef1fa; --red: #e2707d; --pine: #82bd8f;
-      --paper: #121210; --paper-alt: #1a1a16; --ink: #ece9df; --ink-soft: #aba795;
-      --ink-faint: #7d7a6a; --hair: #33322a; --hair-strong: #47453a;
-    }
-  }
-  :root[data-theme="dark"] .yf-top{
-    --navy: #86a2dc; --navy-ink: #eef1fa; --red: #e2707d; --pine: #82bd8f;
-    --paper: #121210; --paper-alt: #1a1a16; --ink: #ece9df; --ink-soft: #aba795;
-    --ink-faint: #7d7a6a; --hair: #33322a; --hair-strong: #47453a;
-  }
-  .yf-top a{ color: inherit; text-decoration: none; }
-  .yf-top ul{ list-style: none; margin: 0; padding: 0; }
-  .yf-top img{ display: block; }
-  .yf-top .wrap{ max-width: 1040px; margin: 0 auto; padding: 0; }
-
-  .yf-top .topbar{ border-bottom: 1px solid var(--hair); }
-  .yf-top .topbar .wrap{
-    display: flex; justify-content: flex-end; gap: 16px;
-    height: 34px; align-items: center; font-size: 12px; color: var(--ink-soft);
-  }
-  .yf-top .topbar button{ font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-  .yf-top .topbar button:hover{ color: var(--navy); }
-
-  .yf-top .searchrow{ border-bottom: 1px solid var(--hair); }
-  .yf-top .searchrow .wrap{ display: flex; align-items: center; gap: 12px; height: 56px; }
-  .yf-top .searchrow form{
-    flex: 1; display: flex; align-items: center; gap: 8px; margin: 0;
-    border: 1px solid var(--hair-strong); border-radius: 3px; padding: 0 12px; height: 34px;
-  }
-  .yf-top .searchrow input{
-    flex: 1; min-width: 0; border: none; outline: none; background: none; font: 13px 'Noto Sans KR', sans-serif; color: var(--ink);
-  }
-  .yf-top .searchrow input::placeholder{ color: var(--ink-faint); }
-  .yf-top .searchrow .search-ic{ font-size: 13px; color: var(--ink-faint); }
-  .yf-top .support-btn{
-    flex: none; background: var(--navy); color: #fff; font: 600 13px 'Noto Sans KR', sans-serif;
-    padding: 0 18px; height: 34px; border-radius: 3px; display: inline-flex; align-items: center; cursor: pointer; border: none;
-  }
-  .yf-top .support-btn:hover{ background: var(--navy-ink); }
-
-  .yf-top .search-results{
-    position: absolute; left: 0; right: 78px; top: 100%; z-index: 40;
-    background: var(--paper); border: 1px solid var(--hair-strong); border-top: none;
-    box-shadow: 0 10px 22px -10px rgba(15,29,58,.25); max-height: 320px; overflow-y: auto;
-  }
-  .yf-top .search-results li{ border-bottom: 1px solid var(--hair); }
-  .yf-top .search-results li:last-child{ border-bottom: none; }
-  .yf-top .search-results a{ display: block; padding: 10px 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
-  .yf-top .search-results a:hover{ background: var(--paper-alt); color: var(--navy); }
-  .yf-top .search-results .tag{ display: inline; background: none; padding: 0; font-size: 11px; font-weight: 700; color: var(--navy); margin-right: 6px; letter-spacing: 0; }
-  .yf-top .search-results .empty{ padding: 14px; font-size: 13px; color: var(--ink-faint); text-align: center; }
-
-  .yf-top .masthead{ padding: 30px 0 18px; text-align: center; }
-  .yf-top .masthead-row{
-    display: grid; grid-template-columns: 1fr minmax(0, 532px) 1fr;
-    align-items: center; gap: 16px;
-  }
-  .yf-top .masthead .ci-link{ grid-column: 2; display: block; }
-  .yf-top .masthead .ci-logo{ display: block; margin: 4px auto 0; width: 100%; height: auto; border-radius: 6px; }
-  .yf-top .masthead .tv-link{
-    grid-column: 1; grid-row: 1; justify-self: start; display: block;
-    border-radius: 6px; transition: transform .15s ease, opacity .15s ease;
-  }
-  .yf-top .masthead .tv-link:hover{ transform: translateY(-2px); opacity: .9; }
-  .yf-top .masthead .tv-logo{ display: block; width: 100%; max-width: 140px; height: auto; border-radius: 6px; }
-  /* 예장합동 배너와 같은 크기(2:1 박스)로 맞춤 */
-  .yf-top .masthead .tv-link .tv-logo{ aspect-ratio: 480 / 241; object-fit: contain; background: #fff; }
-  .yf-top .masthead .gapck-link{
-    grid-column: 3; grid-row: 1; justify-self: end; display: block;
-    border-radius: 8px; transition: transform .15s ease, opacity .15s ease;
-  }
-  .yf-top .masthead .gapck-link:hover{ transform: translateY(-2px); opacity: .9; }
-  .yf-top .masthead .gapck-logo{
-    display: block; width: 100%; max-width: 140px; height: auto; border-radius: 8px;
-    box-shadow: 0 6px 16px -10px rgba(15,29,58,.45);
-  }
-  @media (max-width: 720px){
-    .yf-top .masthead-row{ grid-template-columns: 1fr 1fr; gap: 10px 18px; }
-    .yf-top .masthead .ci-link{ grid-column: 1 / -1; grid-row: 1; justify-self: center; width: 64%; }
-    .yf-top .masthead .tv-link{ grid-column: 1; grid-row: 2; justify-self: end; }
-    .yf-top .masthead .gapck-link{ grid-column: 2; grid-row: 2; justify-self: start; }
-    .yf-top .masthead .tv-logo, .yf-top .masthead .gapck-logo{ max-width: 91px; }
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) .yf-top .masthead .ci-logo, :root:not([data-theme="light"]) .yf-top .masthead .tv-logo{ background: #fff; padding: 6px 10px; box-sizing: border-box; }
-  }
-  :root[data-theme="dark"] .yf-top .masthead .ci-logo, :root[data-theme="dark"] .yf-top .masthead .tv-logo{ background: #fff; padding: 6px 10px; box-sizing: border-box; }
-
-  /* ---------- category nav (index.html과 동일) ---------- */
-  nav.catnav{
-    --navy: #16294f; --red: #b91c2b; --hair-strong: #cfccbd;
-    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
-    background: var(--paper); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair-strong);
-    margin: 0 0 18px;
-  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); width: 100vw;
-  }
-  @media (prefers-color-scheme: dark){
-    nav.catnav{ --navy: #86a2dc; --red: #e2707d; --hair-strong: #47453a; }
-  }
-  nav.catnav .wrap { display: flex; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; gap: 0; padding: 0 18px; max-width: 1040px; margin: 0 auto; }
-  nav.catnav .wrap::-webkit-scrollbar { display: none; }
-  .brandmark {
-    flex: none; display: flex; align-items: center; padding: 8px 16px 8px 0; margin-right: 6px;
-    border-right: 1px solid rgba(255,255,255,.22);
-  }
-  .brandmark img { height: 30px; width: auto; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
-  .catlist { display: flex; overflow-x: auto; scrollbar-width: none; flex: 1; }
-  .catlist::-webkit-scrollbar { display: none; }
-  nav.catnav button, nav.catnav a {
-    flex: none; font: 700 14px 'Noto Sans KR', sans-serif; color: var(--ink);
-    background: none; border: none; padding: 12px 15px; cursor: pointer;
-    border-bottom: 2px solid transparent; white-space: nowrap; text-decoration: none;
-  }
-  nav.catnav a.brandmark { padding: 8px 16px 8px 0; border-bottom: none; }
-  nav.catnav button:hover, nav.catnav a:hover { color: var(--navy); }
-  nav.catnav button.active, nav.catnav a.active { color: var(--red); border-bottom-color: var(--red); }
-
-  /* ---------- 하단 푸터 (index.html과 동일) ---------- */
-  footer.yf-footer{
-    margin-top: 20px; background: #0f1d3a; color: #c9cfe2;
-    line-height: normal; font-family: 'Noto Sans KR', sans-serif;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  footer.yf-footer a{ color: inherit; text-decoration: none; }
-  footer.yf-footer .wrap{ max-width: 1040px; margin: 0 auto; padding: 32px 18px 30px; }
-  footer.yf-footer .flockup{
-    font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 20px; color: #fff; margin-bottom: 4px;
-  }
-  footer.yf-footer .fsub{ font-size: 11px; letter-spacing: .28em; color: #8b93ab; }
-  footer.yf-footer .flinks{ display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 16px 0 18px; font-size: 12.5px; }
-  footer.yf-footer .flinks a:hover{ color: #fff; }
-  footer.yf-footer .legal-grid{
-    display: flex; flex-wrap: wrap; justify-content: flex-start; column-gap: 20px; row-gap: 4px;
-    font-size: 12px; line-height: 1.5; color: #98a0bd; border-top: 1px solid #263258; padding-top: 16px;
-  }
-  footer.yf-footer .legal-grid .litem{ white-space: nowrap; }
-  footer.yf-footer .legal-grid .lbr{ flex-basis: 100%; height: 0; }
-  footer.yf-footer .legal-grid .ll{ color: #98a1c4; margin-right: 3px; }
-  footer.yf-footer .legal-grid .lv{ color: #98a0bd; }
-  footer.yf-footer p.copyright{ margin: 18px 0 4px; font-size: 11.5px; line-height: 1.6; color: #9ba4c8; }
-  footer.yf-footer p.copyright + p.copyright{ margin-top: 0; }
-  footer.yf-footer p.copyright a:hover{ color: #fff; }
-  @media (max-width: 760px){
-    footer.yf-footer .legal-grid{ column-gap: 10px; font-size: 11px; }
-    footer.yf-footer .legal-grid .litem{ white-space: normal; }
-  }
 </style>
-<style id="yf-masthead">
-  /* 상단 머리 규격 (메인화면과 동일): 좌측 최종편집·예포TV 버튼 / 중앙 CI / 우측 예장합동 */
-  html body .yf-top header.masthead{ padding: 14px 0 10px; text-align: center; }
-  html body .yf-top header.masthead .masthead-row{ display: grid; grid-template-columns: 1fr minmax(0,340px) 1fr; align-items: center; gap: 16px; padding-top: 6px; }
-  html body .yf-top header.masthead .masthead-row .ci-link{ grid-column: 2; grid-row: 1; display: block; justify-self: stretch; width: auto; }
-  html body .yf-top header.masthead .masthead-row .ci-logo{ display: block; margin: 0 auto; width: 100%; max-width: 340px; height: auto; border-radius: 6px; background: none; padding: 0; }
-  html body .yf-top header.masthead .mh-left{ grid-column: 1; grid-row: 1; justify-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  html body .yf-top header.masthead .mh-date{ white-space: nowrap; font-size: 13px; font-weight: 600; color: #67635a; letter-spacing: -.01em; }
-  html body .yf-top header.masthead .mh-tv{ display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #fff; background: #d92d20; padding: 6px 14px; border-radius: 999px; transition: transform .15s, filter .15s; }
-  html body .yf-top header.masthead .mh-tv span{ font-size: 10px; }
-  html body .yf-top header.masthead .mh-tv:hover{ transform: translateY(-1px); filter: brightness(1.08); }
-  html body .yf-top header.masthead .masthead-row .right-group{ grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 0; }
-  html body .yf-top header.masthead .masthead-row .gapck-link{ display: block; flex: 0 0 auto; width: auto; height: 52px; line-height: 0; border-radius: 10px; overflow: hidden; transition: opacity .15s, transform .15s; }
-  html body .yf-top header.masthead .masthead-row .gapck-link:hover{ opacity: .92; transform: translateY(-2px); }
-  html body .yf-top header.masthead .masthead-row .gapck-logo{ display: block; height: 100%; width: auto; max-width: none; border-radius: 0; box-shadow: none; }
-  @media (max-width: 720px){
-    html body .yf-top header.masthead .masthead-row{ grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding-top: 4px; }
-    html body .yf-top header.masthead .mh-left{ grid-column: 1 / -1; grid-row: 2; gap: 0; }
-    html body .yf-top header.masthead .mh-left .mh-tv{ display: none; }
-    html body .yf-top header.masthead .mh-date{ font-size: 12px; padding-bottom: 2px; }
-    html body .yf-top header.masthead .masthead-row .ci-link{ grid-column: 1; grid-row: 1; justify-self: start; width: auto; }
-    html body .yf-top header.masthead .masthead-row .ci-logo{ width: min(200px, 52vw); margin: 0; }
-    html body .yf-top header.masthead .masthead-row .right-group{ grid-column: 2; }
-    html body .yf-top header.masthead .masthead-row .gapck-link{ height: 40px; border-radius: 8px; }
-  }
-</style>
-<link rel="stylesheet" href="/assets/css/urban-pages.css">
-<div class="page">
+<div class="yf-progress" id="yfProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">본문 바로가기</a>
 
-  <div class="yf-top">
 <div class="searchrow">
   <div class="wrap" style="position:relative;">
     <form id="siteSearchForm" onsubmit="return false;">
-      <span class="search-ic">🔍</span>
-      <input type="text" id="siteSearchInput" placeholder="기사 검색 (제목으로 검색)" autocomplete="off">
+      <span class="search-ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      <input type="text" id="siteSearchInput" placeholder="기사 검색 (제목·내용 모두 검색)" autocomplete="off">
     </form>
     <ul id="searchResults" class="search-results" hidden></ul>
-    <button type="button" class="support-btn">후원하기</button>
+    <button type="button" class="support-btn">✊ 후원문의</button>
   </div>
 </div>
 
 <header class="masthead">
+<h1 class="sr-only">예장포커스 — 교회를 바라보는 새로운 시선</h1>
   <div class="wrap masthead-row">
     <div class="mh-left">
       <time class="mh-date" id="mhDate" datetime="2026-12-04T22:13:21+09:00">최종편집: 2026년 12월 4일(금) 22:13</time>
       <a class="mh-tv" href="https://www.youtube.com/@%EC%98%88%EC%9E%A5%ED%8F%AC%EC%BB%A4%EC%8A%A4" target="_blank" rel="noopener" aria-label="예포TV 유튜브 채널로 이동"><span aria-hidden="true">▶</span> 예포TV</a>
     </div>
     <a class="ci-link" href="https://yejangfocus.com/" aria-label="예장포커스 뉴스로 이동">
-      <img class="ci-logo" src="/assets/images/38701da0735806f0.webp" alt="예장포커스 YEJANG FOCUS 교회를 바라보는 새로운 시선">
+      <img class="ci-logo" src="/assets/images/38701da0735806f0.webp" width="1926" height="481" decoding="async" alt="예장포커스 YEJANG FOCUS 교회를 바라보는 새로운 시선">
     </a>
     <div class="right-group">
       <a class="gapck-link" href="https://www.gapck.org/" target="_blank" rel="noopener" aria-label="대한예수교장로회총회(예장합동) 홈페이지로 이동">
-        <img class="gapck-logo" src="/assets/images/1665deb754d7f97f.webp" alt="예장합동 홈페이지 바로가기">
+        <img class="gapck-logo" src="/assets/images/1665deb754d7f97f.webp" width="480" height="241" decoding="async" alt="예장합동 홈페이지 바로가기">
       </a>
     </div>
   </div>
 </header>
-  </div>
-  <nav class="catnav" aria-label="기사 카테고리">
+
+<nav class="catnav" aria-label="기사 카테고리">
   <div class="wrap">
-    <a class="brandmark" href="https://yejangfocus.com/" aria-label="예장포커스 메인으로">
-      <img src="/assets/images/318cf1b08aeca9ac-640.webp" alt="예포">
+    <a class="brandmark" href="/" aria-label="예장포커스 메인으로">
+      <img src="/assets/images/318cf1b08aeca9ac-640.webp" width="640" height="347" decoding="async" alt="예장포커스 소개 이미지">
     </a>
     <div class="catlist" id="catNav">
       <a data-cat="전체" href="/전체/" class="active">전체</a>
@@ -537,7 +356,10 @@
     <div class="vb-ref" id="vbRef">마태복음 5:14</div>
   </div>
 </aside>
-<script src="/assets/js/verse.js"></script>
+<script defer src="/assets/js/verse.js"></script>
+
+<div class="page">
+
   
   <main id="main">
   <div class="meta-bar">
