@@ -1151,3 +1151,15 @@ body:has(#heroFeature) nav.catnav .brandmark { padding-top: 8px; padding-bottom:
   .verse-band .vb-text { flex: 1 1 100%; overflow: visible; white-space: normal; text-overflow: clip; line-height: 1.45; word-break: keep-all; }
   .verse-band .vb-ref { flex: 1 1 100%; }
 }
+
+/* 터치 기기: 작은 링크·버튼의 눌리는 영역을 44px 안팎으로 키운다 (보이는 크기는 거의 그대로) */
+@media (pointer: coarse) {
+  .mod-head a.more, .mod-head button.more, .fh-more, .ev-toggle { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; margin: 0 -6px; }
+  .fh-tab { min-height: 44px; display: inline-flex; align-items: center; }
+  .ticker-pause { position: relative; }
+  .ticker-pause::after, .hero-dot::after { content: ''; position: absolute; inset: -8px; }
+  .hero-dot { position: relative; }
+  .flinks a { display: inline-flex; align-items: center; min-height: 44px; }
+  .cat-scroll-btn { min-width: 44px; min-height: 44px; }
+  .gapck-link { display: flex; align-items: center; min-height: 44px; }
+}
