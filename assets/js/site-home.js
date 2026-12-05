@@ -289,7 +289,12 @@
       els.forEach(function (el, i) { el.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms'; io.observe(el); });
     }
     ['.hero-slot', '.panel', '.focus-hub'].forEach(function (s) {
-      document.querySelectorAll(s).forEach(function (el) { el.classList.add('yf-reveal'); });
+      document.querySelectorAll(s).forEach(function (el) {
+        // 첫 화면에 이미 보이는 요소는 그대로 두고, 아래쪽 요소에만 등장 효과를 건다
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        el.classList.add('yf-reveal');
+      });
     });
     reveal();
 

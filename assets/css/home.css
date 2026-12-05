@@ -1144,3 +1144,10 @@ body:has(#heroFeature) nav.catnav .brandmark { padding-top: 8px; padding-bottom:
   .ct-tablist { flex-wrap: wrap; overflow: visible; gap: 6px; padding-bottom: 12px; }
   .ct-tab { padding: 6px 14px; }
 }
+
+/* 오늘의 말씀 띠 — 말씀이 길어도 잘리지 않게 줄바꿈 (모바일) */
+@media (max-width: 640px) {
+  .verse-band .wrap { flex-wrap: wrap; justify-content: center; text-align: center; gap: 2px 8px; }
+  .verse-band .vb-text { flex: 1 1 100%; overflow: visible; white-space: normal; text-overflow: clip; line-height: 1.45; word-break: keep-all; }
+  .verse-band .vb-ref { flex: 1 1 100%; }
+}
