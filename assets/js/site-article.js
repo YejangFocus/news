@@ -147,7 +147,7 @@
       var hs = Array.prototype.filter.call(main.querySelectorAll('h2'), function (h) {
         return !h.closest('.yf-end,.yf-top,nav,footer,aside,.yf-box,.yf-card') && h.textContent.trim();
       });
-      if (hs.length < 3 || document.querySelector('.yf-toc')) return;
+      if (hs.length < 3 || document.querySelector('.yf-toc') || document.querySelector('meta[name="yf-toc"][content="off"]')) return;
       hs.forEach(function (h, i) { if (!h.id) h.id = 'sec-' + (i + 1); });
       var det = document.createElement('details');
       det.className = 'yf-toc';
