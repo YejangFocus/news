@@ -240,6 +240,13 @@ def _body_images(html_text: str) -> list[str]:
             src = html.unescape(m.group(2).strip())
             if src:
                 out.append(src)
+    if not out:
+        # 본문이 srcdoc 등으로 이스케이프(&quot;)되어 들어간 기사: <figure>가 없으므로
+        # 이스케이프된 <img src=&quot;...&quot;>를 찾는다(사이트 공통 로고는 &quot;가 아니라 건너뜀).
+        for m in re.finditer(r"<img[^>]*?\ssrc=&quot;(.*?)&quot;", html_text, re.S | re.I):
+            src = html.unescape(m.group(1).strip())
+            if src:
+                out.append(src)
     return out
 
 
