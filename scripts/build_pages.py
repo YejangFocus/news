@@ -421,8 +421,8 @@ def render_home_blocks(index):
     rest = [a for a in latest_pool if a["url"] not in used]
     # 맨 위 큰 카드(①)에 CI 로고가 뜨지 않도록, 최신 4건 안에 사진 기사가 있으면 그것을 ①로 쓴다
     latest_hero = next((a for a in rest[:4] if _has_photo(a)), rest[0] if rest else None)
-    latest_list = [a for a in rest if a is not latest_hero][:6]
-    numerals = ["②", "③", "④", "⑤", "⑥", "⑦"]  # 맨 위 사진이 ①
+    latest_list = [a for a in rest if a is not latest_hero][:7]
+    numerals = ["②", "③", "④", "⑤", "⑥", "⑦", "⑧"]  # 맨 위 사진이 ①
     blocks["numList"] = "".join(
         f'<li><span class="num">{numerals[i]}</span><a href="{a["url"]}">{esc(a["title"])}</a>{_date(a)}</li>'
         for i, a in enumerate(latest_list))

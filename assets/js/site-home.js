@@ -240,10 +240,10 @@
     var restArticles = LATEST.filter(unused);
     // 맨 위 큰 카드(①)에 CI 로고가 뜨지 않도록, 최신 4건 안에 사진 기사가 있으면 그것을 ①로 쓴다
     var latestHero = restArticles.slice(0, 4).filter(hasPhoto)[0] || restArticles[0] || null;
-    var latestList = restArticles.filter(function (a) { return a !== latestHero; }).slice(0, 6);
+    var latestList = restArticles.filter(function (a) { return a !== latestHero; }).slice(0, 7);
     var numList = document.getElementById('numList');
     if (numList) {
-      var numerals = ['②', '③', '④', '⑤', '⑥', '⑦'];
+      var numerals = ['②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
       numList.innerHTML = latestList.map(function (item, i) {
         return '<li><span class="num">' + numerals[i] + '</span><a href="' + item.url + '">' + esc(item.title) + '</a>' + dateHtml(item) + '</li>';
       }).join('');
