@@ -184,23 +184,25 @@
       show(0); schedule();
     }
 
+    // 신학 기사는 홈의 '최신' 영역(대표·카드·티커·이어지는 소식)에서 제외한다(신학 카테고리 칸·메뉴에는 그대로 나온다)
+    var LATEST = ARTICLE_INDEX.filter(function (a) { return a.tag !== '신학'; });
     // 최신순 우선 배치(build_pages.py 와 같은 규칙): 카테고리 칸마다 오래된 기사가 올라오지 않도록
     // 대표(최신 3건) → 칼럼 칸(최신 칼럼 3건 예약) → 주요 카드 2칸 → 텍스트 목록 5칸 → 최신 소식 순으로,
     // 칼럼을 뺀 나머지 기사를 날짜순으로 채운다. 같은 기사는 한 번만 쓴다. (맨 위 티커도 칼럼 제외)
-    var heroes = ARTICLE_INDEX.filter(function (a) { return a.tag !== '칼럼'; }).slice(0, 3); // 맨 위 대표에는 칼럼 제외
+    var heroes = LATEST.filter(function (a) { return a.tag !== '칼럼'; }).slice(0, 3); // 맨 위 대표에는 칼럼 제외
     var hero = heroes[0] || null;
     var used = {};
     function mark(it) { if (it) used[it.url] = true; }
     function unused(a) { return !used[a.url]; }
     function notColumn(a) { return a.tag !== '칼럼'; }
     heroes.forEach(mark);
-    var columns = ARTICLE_INDEX.filter(function (a) { return a.tag === '칼럼' && unused(a); }).slice(0, 3);
+    var columns = LATEST.filter(function (a) { return a.tag === '칼럼' && unused(a); }).slice(0, 3);
     columns.forEach(mark);
     // 주요 카드 2칸은 큰 사진이 들어가므로 사진 있는 최신 기사를 우선(부족하면 사진 없는 최신 기사로 채움)
-    var cards = ARTICLE_INDEX.filter(function (a) { return notColumn(a) && unused(a) && hasPhoto(a); }).slice(0, 2);
+    var cards = LATEST.filter(function (a) { return notColumn(a) && unused(a) && hasPhoto(a); }).slice(0, 2);
     cards.forEach(mark);
     if (cards.length < 2) {
-      ARTICLE_INDEX.filter(function (a) { return notColumn(a) && unused(a); }).slice(0, 2 - cards.length)
+      LATEST.filter(function (a) { return notColumn(a) && unused(a); }).slice(0, 2 - cards.length)
         .forEach(function (a) { cards.push(a); mark(a); });
     }
     var second = cards[0] || null;
@@ -217,7 +219,7 @@
     if (thirdEl) thirdEl.innerHTML = featureItemHtml(third, 'border-bottom:none;', '', false, true, CARD_SIZES);
 
     // 최신뉴스 티커: 칼럼을 뺀 최신 5건, 같은 묶음을 두 번 이어붙여 끊김 없이 순환
-    var tickerGroup = ARTICLE_INDEX.filter(notColumn).slice(0, 5).map(function (item) {
+    var tickerGroup = LATEST.filter(notColumn).slice(0, 5).map(function (item) {
       return '<a href="' + item.url + '">' + esc(item.title) + '</a>';
     }).join('<span class="sep">•</span>');
     tickerBox.innerHTML = '<span class="ticker-group">' + tickerGroup + '</span>' +
@@ -235,7 +237,7 @@
     }
 
     // 우측 '이어지는 소식': 위 칸들에 나오지 않은 기사를 최신순으로. 맨 위 큰 사진이 ①, 목록은 ②부터.
-    var restArticles = ARTICLE_INDEX.filter(unused);
+    var restArticles = LATEST.filter(unused);
     // 맨 위 큰 카드(①)에 CI 로고가 뜨지 않도록, 최신 4건 안에 사진 기사가 있으면 그것을 ①로 쓴다
     var latestHero = restArticles.slice(0, 4).filter(hasPhoto)[0] || restArticles[0] || null;
     var latestList = restArticles.filter(function (a) { return a !== latestHero; }).slice(0, 6);

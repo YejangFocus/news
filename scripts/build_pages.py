@@ -383,8 +383,10 @@ def render_events(today=None):
 
 def render_home_blocks(index):
     blocks = {}
+    # 신학 기사는 홈의 '최신' 영역(대표·카드·티커·이어지는 소식)에서 제외한다(신학 칸·메뉴에는 그대로 나온다)
+    latest_pool = [a for a in index if a["tag"] != "신학"]
     # 맨 위 최신뉴스 티커에는 칼럼을 넣지 않는다 (site-home.js 와 같은 규칙)
-    ticker_items = [a for a in index if a["tag"] != "칼럼"][:5]
+    ticker_items = [a for a in latest_pool if a["tag"] != "칼럼"][:5]
     ticker_group = '<span class="ticker-group">' + '<span class="sep">•</span>'.join(
         f'<a href="{a["url"]}">{esc(a["title"])}</a>' for a in ticker_items) + '</span>'
     # 끊김 없는 무한 흐름: 같은 묶음을 한 번 더 이어붙이고 -50%까지 이동
@@ -393,11 +395,11 @@ def render_home_blocks(index):
     # 최신순 우선 배치(site-home.js 와 같은 규칙): 카테고리 칸마다 오래된 기사가 올라오지 않도록
     #   대표(최신 3건) → 칼럼 칸(최신 칼럼 3건 예약) → 주요 카드 2칸 → 텍스트 목록 5칸 → 최신 소식 순으로,
     #   칼럼을 뺀 나머지 기사를 날짜순으로 채운다. 같은 기사는 한 번만 쓴다(티커도 칼럼은 제외).
-    heroes = [a for a in index if a["tag"] != "칼럼"][:3]  # 맨 위 첫화면(대표)에는 칼럼을 올리지 않는다
+    heroes = [a for a in latest_pool if a["tag"] != "칼럼"][:3]  # 맨 위 첫화면(대표)에는 칼럼을 올리지 않는다
     used = {a["url"] for a in heroes}
 
     def pick_unused(pred):
-        it = next((a for a in index if pred(a) and a["url"] not in used), None)
+        it = next((a for a in latest_pool if pred(a) and a["url"] not in used), None)
         if it:
             used.add(it["url"])
         return it
@@ -416,7 +418,7 @@ def render_home_blocks(index):
     blocks["secondFeature"] = _feature(second, "", "", always_img=True, sizes=CARD_SIZES)
     blocks["thirdFeature"] = _feature(third, "border-bottom:none;", "", always_img=True, sizes=CARD_SIZES)
 
-    rest = [a for a in index if a["url"] not in used]
+    rest = [a for a in latest_pool if a["url"] not in used]
     # 맨 위 큰 카드(①)에 CI 로고가 뜨지 않도록, 최신 4건 안에 사진 기사가 있으면 그것을 ①로 쓴다
     latest_hero = next((a for a in rest[:4] if _has_photo(a)), rest[0] if rest else None)
     latest_list = [a for a in rest if a is not latest_hero][:6]
