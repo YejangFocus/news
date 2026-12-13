@@ -37,6 +37,7 @@ python3 -m http.server 8000            # http://localhost:8000
 ```
 모든 기사 맨 위에 반응 버튼(좋아요·하트·감사해요·놀라워요·슬퍼요)이 자동으로 붙습니다. 집계 서버 설정은 `workers/README.md`. 버튼이 빠지는 기사는 `check_site.py` 가 오류로 알려 줍니다.
 기사 속보·단독 배지: 기사 `<head>` 에 `<meta name="yf-badge" content="속보">`.
+기사를 원래 분류(폴더)에 둔 채 다른 분류 목록에도 싣기: 기사 `<head>` 에 `<meta name="yf-category" content="행사">`. 지금은 '행사' 메뉴가 이 표시로 모읍니다.
 
 ## JS 구조
 `site.js` 가 `window.YF`(공통 도구)를 만들고, 페이지에 `#tickerBox`(홈) / `#focusHub`·`#issueDetail`(이슈) / `.page`(기사) / `#briefing`(브리핑)가 있을 때

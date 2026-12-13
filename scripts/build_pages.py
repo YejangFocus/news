@@ -154,7 +154,7 @@ def build_list_pages(index, categories):
     written = []
     groups = [(ALL_DIR, "전체 기사", index)]
     for cat in categories:
-        items = [a for a in index if a["tag"] == cat]
+        items = [a for a in index if a["tag"] == cat or cat in a.get("also", [])]
         if items:
             groups.append((cat, f"{cat} 기사", items))
 

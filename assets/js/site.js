@@ -63,7 +63,7 @@
       window.ARTICLE_INDEX = articles;
       // 푸터 '등록일'·'발행일'은 '27.00.00 예정'으로 고정 (자동 갱신 안 함)
       var counts = { '전체': articles.length };
-      articles.forEach(function (a) { counts[a.tag] = (counts[a.tag] || 0) + 1; });
+      articles.forEach(function (a) { counts[a.tag] = (counts[a.tag] || 0) + 1; (a.also || []).forEach(function (c) { counts[c] = (counts[c] || 0) + 1; }); });
       if (window.__yfNavSetCounts) window.__yfNavSetCounts(counts);
       initCategoryOverlay(articles);
       initSiteSearch(articles);
@@ -193,7 +193,7 @@
   //  2) 메뉴는 <button>이 아니라 실제 링크: 카테고리는 주소(#/교단)를 가져 공유·뒤로가기·새 탭이 된다.
   //  3) 검색창과 후원 버튼을 고정 메뉴줄로 올려, 스크롤해도 항상 쓸 수 있게 하고 세로 공간을 줄인다.
   var NAV_PRIMARY = ['전체', '교단', '목회'];
-  var NAV_MORE = ['신학', '사설', '특집', '노회', '인물', '교계', '칼럼'];
+  var NAV_MORE = ['신학', '사설', '특집', '행사', '노회', '인물', '교계', '칼럼'];
 
   var NAV_IS_HOME = root === '' && /(^|\/)(index\.html)?$/.test(location.pathname);
   var NAV_IS_ISSUES = !!document.querySelector('[data-page="issues"]');
@@ -212,7 +212,7 @@
     if (h.indexOf('#/') !== 0) return '';
     var c;
     try { c = decodeURIComponent(h.slice(2)); } catch (e) { return ''; }
-    return (c === '전체' || NAV_PRIMARY.indexOf(c) !== -1 || NAV_MORE.indexOf(c) !== -1 || (window.ARTICLE_INDEX || []).some(function (a) { return a.tag === c; })) ? c : '';
+    return (c === '전체' || NAV_PRIMARY.indexOf(c) !== -1 || NAV_MORE.indexOf(c) !== -1 || (window.ARTICLE_INDEX || []).some(function (a) { return a.tag === c || (a.also || []).indexOf(c) !== -1; })) ? c : '';
   }
 
   function navDefaultCat() {
@@ -530,7 +530,7 @@
       if (!list) return;
       list.innerHTML = '';
       var items = cat === '전체' ? ARTICLE_INDEX : ARTICLE_INDEX.filter(function (item) {
-        return item.tag === cat;
+        return item.tag === cat || (item.also || []).indexOf(cat) !== -1;
       });
       if (title) title.textContent = cat === '전체' ? '전체 기사' : cat + ' 기사';
       if (items.length === 0) {

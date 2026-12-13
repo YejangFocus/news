@@ -844,6 +844,10 @@ def main():
 
         # 기사 <head>에 <meta name="yf-badge" content="속보"> 를 넣으면 목록에 그 배지가 붙는다(속보·단독 등).
         badge = (_meta_content(html_text, "yf-badge", "name") or "").strip()[:6]
+        # 기사 <head>에 <meta name="yf-category" content="행사"> 를 넣으면 원래 분류(폴더)는 그대로 두고
+        # 그 분류 목록에도 함께 실린다. 여러 개는 쉼표로 구분한다. 예) content="행사"
+        also = [c.strip() for c in (_meta_content(html_text, "yf-category", "name") or "").split(",")
+                if c.strip() and c.strip() != tag]
 
         entry = {
             "tag": tag,
@@ -857,6 +861,8 @@ def main():
         }
         if badge:
             entry["badge"] = badge
+        if also:
+            entry["also"] = also
         new_index.append(entry)
 
     # 최신에 업로드된 기사가 맨 위로 오도록 정렬
@@ -883,7 +889,7 @@ def main():
         print(f"[행사 연결] {ev['date']} {ev['title'][:30]} → {ev_url}")
 
     import build_pages
-    cats = ["교단", "목회", "신학", "사설", "특집", "노회", "인물", "교계", "칼럼"]
+    cats = ["교단", "목회", "신학", "사설", "특집", "행사", "노회", "인물", "교계", "칼럼"]
     cats += sorted({a["tag"] for a in new_index} - set(cats))
     list_pages = build_pages.build_all(new_index, cats)
     write_sitemap_and_feed(new_index, list_pages)
