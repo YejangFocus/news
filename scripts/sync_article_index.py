@@ -422,11 +422,15 @@ BYLINE_RE = re.compile(r'<div class="byline">[^<]*<b>([^<]+)</b>')
 
 
 def _byline_author(text):
-    """본문 바이라인이 'OOO 기자'면 Person 저자로, 아니면(취재팀 등) 매체 Organization으로."""
+    """본문 바이라인이 'OOO 기자'(또는 'OOO 취재본부장/수석기자'처럼 '기자'로 끝나는 직함)면
+    Person 저자로, 아니면(취재팀 등) 매체 Organization으로. '기자' 외 직함은 jobTitle 에 담는다."""
     m = BYLINE_RE.search(text)
-    name = m.group(1).strip() if m else ""
-    if name.endswith(" 기자") and name[:-3].strip():
-        return {"@type": "Person", "name": name[:-3].strip()}
+    parts = (m.group(1).strip() if m else "").split(None, 1)
+    if len(parts) == 2 and parts[1].endswith("기자"):
+        author = {"@type": "Person", "name": parts[0]}
+        if parts[1] != "기자":
+            author["jobTitle"] = parts[1]
+        return author
     return {"@type": "Organization", "name": "예장포커스"}
 
 
