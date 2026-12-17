@@ -8,9 +8,11 @@
   st.textContent = [
     '.yf-fig-row{display:flex;gap:14px;align-items:flex-start;justify-content:center;margin:30px 0}',
     '.yf-fig-row>figure{flex:1 1 0;min-width:0;margin:0}',
-    '.yf-fig-row>figure img{max-height:520px}',
+    // 높이만 줄이면 사진이 찌그러지므로 너비를 자동으로 두어 원본 비율을 지킨다
+    '.yf-fig-row>figure img{width:auto;max-width:100%;height:auto;max-height:520px;margin:0 auto}',
     '@media (max-width:560px){.yf-fig-row{flex-direction:column;align-items:stretch;gap:0}',
-    '.yf-fig-row>figure{margin:15px 0}}'
+    '.yf-fig-row>figure{margin:15px 0}',
+    '.yf-fig-row>figure img{width:100%;max-height:none}}'
   ].join('\n');
   document.head.appendChild(st);
 
