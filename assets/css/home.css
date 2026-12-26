@@ -1128,8 +1128,10 @@ body:has(#heroFeature) nav.catnav .brandmark { padding-top: 8px; padding-bottom:
 .col-side .col-panel .side-list li { padding: 10px 0; }
 /* 이어지는 소식: 왼쪽 컬럼 높이에 맞도록 항목 여백을 살짝 키우고, 남는 몇 px 은 패널이 흡수 */
 @media (min-width: 981px) {
-  .col-side .latest { flex: 1; }
-  .col-side .num-list li { padding: 16px 0; }
+  .col-side .latest { flex: 1; display: flex; flex-direction: column; }
+  /* 남는 높이는 빈 공백이 아니라 항목 사이 간격으로 고르게 나눈다 */
+  .col-side .latest .num-list { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
+  .col-side .latest .num-list li { flex: 1; align-items: center; padding: 12px 0; }
 }
 
 /* 4) 기사 카드: 제목·요약 높이를 고정하지 않고 내용만큼만 차지한다(두 카드는 같은 행이라 높이는 자동으로 같다). 날짜는 카드 바닥에 맞춘다 */
