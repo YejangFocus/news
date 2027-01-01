@@ -82,6 +82,8 @@
       '.yf-toc[open] summary::after{content:"－"}' +
       '.yf-toc ol{margin:0;padding:2px 16px 14px 36px;font-size:14.5px;line-height:1.6}' +
       '.yf-toc li{padding:4px 0;color:var(--muted,#667)}' +
+      '.yf-toc.own ol{list-style:none;padding-left:16px}' +
+      '.yf-toc .n{color:var(--muted,#667)}' +
       '.yf-toc a{color:var(--ink,#111);text-decoration:none;border-bottom:1px solid transparent}' +
       '.yf-toc a:hover,.yf-toc a.on{color:var(--accent,#1f4a8a);border-bottom-color:currentColor}' +
       '.yf-box{margin-top:22px;padding:18px 20px;border:2px solid #111;border-radius:4px 16px 4px 16px;box-shadow:4px 4px 0 #111;background:var(--paper,#fff)}' +
@@ -151,8 +153,15 @@
       hs.forEach(function (h, i) { if (!h.id) h.id = 'sec-' + (i + 1); });
       var det = document.createElement('details');
       det.className = 'yf-toc';
+      // 소제목에 이미 번호(1. 2. / ① / Ⅰ. / 가. 등)가 붙어 있으면 목록 자동 번호를 끄고 소제목의 번호를 그대로 쓴다.
+      // 그래야 "1. 1. 소제목"처럼 번호가 두 번 나오지 않고, 본문 소제목과 목차 번호가 늘 같다.
+      var NUM = /^\s*(\(?\d{1,3}\)|\d{1,3}\s*[.．](?!\d)|[①-⑳]|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\s*[.．]?|[IVX]+\s*[.．]|[가나다라마바사아자차카타파하]\s*[.．)])\s*/;
+      var own = hs.some(function (h) { return NUM.test(h.textContent.trim()); });
+      if (own) det.className += ' own';
       det.innerHTML = '<summary>기사 목차 · ' + hs.length + '개 대목</summary><ol>' + hs.map(function (h) {
-        return '<li><a href="#' + esc(h.id) + '">' + esc(h.textContent.trim()) + '</a></li>';
+        var t = h.textContent.trim().replace(/\s+/g, ' '), m = own && t.match(NUM), label;
+        label = m ? '<span class="n">' + esc(m[1].replace(/\s+/g, '')) + '</span> ' + esc(t.slice(m[0].length)) : esc(t);
+        return '<li><a href="#' + esc(h.id) + '">' + label + '</a></li>';
       }).join('') + '</ol>';
       var after = page.querySelector('.byline') || page.querySelector('.subhead') || page.querySelector('h1');
       if (!after) return;
